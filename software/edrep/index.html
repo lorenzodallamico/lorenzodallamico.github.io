@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDRep · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="Documentation of EDRep: efficient distributed representations with linear-time SoftMax normalization.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/edrep/">
+      <img src="/img/logo_edrep.svg?v=1794587049" alt="">
+      <span><b>EDRep</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="EDRep documentation">
+      <a href="/software/edrep/" class="active" aria-current="page"><span class="num">·</span>Introduction</a>
+      <a href="/software/edrep/using-edrep/"><span class="num">1</span>Using EDRep</a><a href="/software/edrep/node-embeddings/"><span class="num">2</span>Use case: node embeddings</a><a href="/software/edrep/softmax-normalization/"><span class="num">3</span>Estimating the SoftMax normalization</a><a href="/software/edrep/api/"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/EDRep" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/EDRep/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/edrep/"><i class="fa-regular fa-file-lines"></i> Paper · TMLR</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/edrep/">EDRep</a></div>
+    <h1>EDRep</h1>
+    
+      <p class="lead">Efficient distributed representations with linear-time SoftMax normalization</p>
+      <div class="docs-meta">
+        <span class="lang lang-python">Python</span>
+        <span class="muted small">Lorenzo Dall&#39;Amico, Enrico Maria Belliardo</span>
+      </div>
+    
+    
+    
+
+    <div class="prose docs-prose"><p><code>EDRep</code> is a Python package to learn <strong>distributed representations</strong> (embeddings) of any entity described by a probability matrix $P$, such as the nodes of a graph, users and items, or words. Embeddings are obtained by minimizing the cross-entropy between $P$ and a SoftMax of the scalar products of the embedding vectors:</p>
+$$
+X = \underset{Y \in \mathcal{U}_{n\times d}}{\arg\min} \sum_{i=1}^n \Bigg[\underbrace{-\sum_{j=1}^n P_{ij}\log\Big({\rm SoftMax}(YY^T)_{ij}\Big)}_{\text{cross-entropy}} + \underbrace{\frac{1}{n}\,y_i^T\sum_{j=1}^n y_j}_{\text{regularization}}\Bigg].
+$$<p>Computing the SoftMax normalization constants exactly takes quadratic time. <code>EDRep</code> estimates them in <strong>linear time</strong> with a mixture-of-Gaussians approximation, making the method fast, interpretable and easy to adapt to arbitrary embedding problems. The method is described in our <a href="https://openreview.net/forum?id=9M4NKMZOPu">TMLR paper</a>.</p>
+<h2 id="installation">Installation</h2>
+<p>Install the package from PyPI:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">pip install EDRep
+</span></span></code></pre></div><p>We also share the <code>Anaconda</code> environment in which all the code was run and tested (<a href="https://github.com/lorenzodallamico/EDRep/blob/main/EDRep_env.yml"><code>EDRep_env.yml</code></a> in the repository):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">conda env create -f EDRep_env.yml
+</span></span><span class="line"><span class="cl">conda activate EDRep
+</span></span></code></pre></div><h2 id="quick-start">Quick start</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">scipy.sparse</span> <span class="kn">import</span> <span class="n">csr_matrix</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">EDRep</span> <span class="kn">import</span> <span class="n">CreateEmbedding</span><span class="p">,</span> <span class="n">NodeEmbedding</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># embed a (sparse) row-stochastic matrix P</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">([</span><span class="n">P</span><span class="p">],</span> <span class="n">dim</span> <span class="o">=</span> <span class="mi">32</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">X</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">X</span>        <span class="c1"># n x dim embedding matrix</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># or embed the nodes of a graph from its adjacency matrix A</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">NodeEmbedding</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dim</span> <span class="o">=</span> <span class="mi">32</span><span class="p">)</span>
+</span></span></code></pre></div><div class="callout callout-note"><div class="callout-title"><i class="fa-solid fa-circle-info"></i> Note</div>
+<p>The pages below are rendered from Jupyter notebooks, which you can download from each page and run yourself, together with the helper scripts they import from <code>src/</code>. The datasets are not included: each page explains where to find them.</p>
+</div>
+<h2 id="contents">Contents</h2>
+<div class="docs-contents">
+  <a class="card docs-chapter" href="/software/edrep/using-edrep/"><span class="num">1</span><b>Using EDRep</b><span class="muted small">The CreateEmbedding function: inputs, outputs and options.</span></a><a class="card docs-chapter" href="/software/edrep/node-embeddings/"><span class="num">2</span><b>Use case: node embeddings</b><span class="muted small">Embedding graph nodes with NodeEmbedding and comparing with spectral clustering.</span></a><a class="card docs-chapter" href="/software/edrep/softmax-normalization/"><span class="num">3</span><b>Estimating the SoftMax normalization</b><span class="muted small">Linear-time estimation of the SoftMax normalization constants with computeZest.</span></a><a class="card docs-chapter" href="/software/edrep/api/"><span class="num">4</span><b>API reference</b><span class="muted small">Signatures, parameters and outputs of the public functions of EDRep.</span></a>
+</div>
+
+<h2 id="citation">Citation</h2>
+<p>If you use this package, please cite:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bibtex" data-lang="bibtex"><span class="line"><span class="cl"><span class="nc">@article</span><span class="p">{</span><span class="nl">dallamico2025learning</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">title</span>   <span class="p">=</span> <span class="s">{Learning distributed representations with efficient SoftMax normalization}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Dall&#39;Amico, Lorenzo and Belliardo, Enrico Maria}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Transactions on Machine Learning Research}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">issn</span>    <span class="p">=</span> <span class="s">{2835-8856}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">url</span>     <span class="p">=</span> <span class="s">{https://openreview.net/forum?id=9M4NKMZOPu}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div></div>
+
+
+    <nav class="docs-pager">
+      <span></span>
+      <a class="next" href="/software/edrep/using-edrep/"><small>Next</small><span>Using EDRep <i class="fa-solid fa-arrow-right"></i></span></a>
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#quick-start">Quick start</a></li>
+    <li><a href="#contents">Contents</a></li>
+    <li><a href="#citation">Citation</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

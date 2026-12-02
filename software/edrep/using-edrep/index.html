@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using EDRep · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="The CreateEmbedding function: inputs, outputs and options.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/edrep/">
+      <img src="/img/logo_edrep.svg?v=1794587049" alt="">
+      <span><b>EDRep</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="EDRep documentation">
+      <a href="/software/edrep/"><span class="num">·</span>Introduction</a>
+      <a href="/software/edrep/using-edrep/" class="active" aria-current="page"><span class="num">1</span>Using EDRep</a><a href="/software/edrep/node-embeddings/"><span class="num">2</span>Use case: node embeddings</a><a href="/software/edrep/softmax-normalization/"><span class="num">3</span>Estimating the SoftMax normalization</a><a href="/software/edrep/api/"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/EDRep" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/EDRep/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/edrep/"><i class="fa-regular fa-file-lines"></i> Paper · TMLR</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/edrep/">EDRep</a> · Chapter 1</div>
+    <h1>Using EDRep</h1>
+    
+      <p class="lead">The CreateEmbedding function: inputs, outputs and options.</p>
+    
+    
+    
+      <div class="docs-actions"><a class="btn btn-ghost btn-sm" href="/software/edrep/using-edrep/EDRep.ipynb" download><i class="fa-solid fa-download"></i> Download notebook</a><span class="muted small">Rendered from a Jupyter notebook.</span></div>
+    
+
+    <div class="prose docs-prose"><p>We focus on the main function of this package, <code>CreateEmbedding</code>, which is the implementation of Algorithm 1 of our <a href="https://openreview.net/pdf?id=9M4NKMZOPu"><strong>paper</strong></a>. The function is called in the following way</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">(</span><span class="n">Pv</span><span class="p">)</span>
+</span></span></code></pre></div><p>Here <code>Pv</code> is a list of scipy sparse arrays. The <code>EDRep</code> algorithm generates an embedding from a probability matrix <code>P</code>. In this case, we should write <code>Pv = [P]</code>. The sparsity of <code>P</code> is crucial to keep high efficiency. Suppose that <code>P</code> can be written as the product of sparse matrices ($P = P_3P_2P_1$). Even if all the matrices in the product are sparse, <code>P</code> can be dense. In our implementation, we explicitly consider this factorization as a possible input and would have <code>Pv = [P1, P2, P3]</code>. This allows a much faster implementation. We now show this on some synthetic data.</p>
+<div class="callout callout-note"><div class="callout-title"><i class="fa-solid fa-circle-info"></i> Note</div>
+<p>Note that the matrices are ordered in the opposite direction.</p>
+</div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># load the needed packages</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">scipy.sparse</span> <span class="kn">import</span> <span class="n">csr_matrix</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">time</span> <span class="kn">import</span> <span class="n">time</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">scipy.sparse</span> <span class="kn">import</span> <span class="n">diags</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">EDRep</span> <span class="kn">import</span> <span class="n">CreateEmbedding</span>
+</span></span></code></pre></div><h2 id="the-main-input-and-output-of-the-function">The main input and output of the function</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># generate a sequence Pv to be embedded. Each matrix should be a probability matrix</span>
+</span></span><span class="line"><span class="cl"><span class="n">n</span> <span class="o">=</span> <span class="mi">2500</span>
+</span></span><span class="line"><span class="cl"><span class="n">At</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="o">/</span><span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl"><span class="n">Pv</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">A</span> <span class="ow">in</span> <span class="n">At</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">A</span><span class="nd">@np.ones</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Pv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">v</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="nd">@A</span><span class="p">))</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># we compare the execution time of the two versions of the algorithm </span>
+</span></span><span class="line"><span class="cl"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">Pv</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">res_agg</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">([</span><span class="n">P</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Execution time aggregated version: </span><span class="si">{</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="si">}</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">(</span><span class="n">Pv</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Execution time efficient implementation: </span><span class="si">{</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">## PLOT</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">res_agg</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;dodgerblue&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Multiplication from left to right&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">16</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Multiplication from right to left&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">16</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">();</span>
+</span></span></code></pre></div><pre class="nb-out">Running the optimization for k = 1
+Execution time aggregated version: 20.11892533302307
+
+Running the optimization for k = 1
+Execution time efficient implementation: 2.27961802482605</pre>
+<figure class="nb-fig"><img src="fig-1.png" alt="Output figure 1" loading="lazy"></figure>
+<p>To access the embedding we simply need to type <code>res.X</code>. Let us check that the embeddings obtained by the two implementations are actually the same.</p>
+<div class="callout callout-note"><div class="callout-title"><i class="fa-solid fa-circle-info"></i> Note</div>
+<p>We simply created random entries to test the algorithm. This implies that the matrix $P$ can be non-symmetric and weighted. The only requirement is that it is non-negative and that its rows sum up to $1$.</p>
+</div>
+<h2 id="other-inputs">Other inputs</h2>
+<p>All other inputs of this function are optional. We describe them here for convenience.</p>
+<ul>
+<li><code>dim</code>: this is the size of the embedding dimension and it should be an integer.</li>
+<li><code>n_epochs</code>: this is the number of gradient descent steps from the initial condition and it should be an integer.</li>
+<li><code>eta</code>: this is the initial value of the learning parameter</li>
+<li><code>verbose</code>: if <code>True</code> it prints the progress bar and otherwise it doesn&rsquo;t.</li>
+<li><code>k</code>: this sets the order of the multivariate Gaussian approximation presented in the paper. If this parameter is not specified it is set to $1$ by default. If it is set to $k > 1$, the algorithm is run for $k = 1$, then a label partition is inferred on $k > 1$ clusters and it is rerun for the updated parameters.</li>
+</ul>
+<p>Let us now focus on three other optional inputs that are less straightforward.</p>
+<h3 id="sum_partials"><code>sum_partials</code></h3>
+<p>This variable is a Boolean. If it is set to <code>True</code> it assumes that $P \propto P_1 + P_2P_1 + P_3P_2P_1$. We thought of this to easily model random walks of varying length on graphs. Let us check!</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">P</span> <span class="o">=</span> <span class="p">[</span><span class="n">Pv</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Pv</span><span class="p">)):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">P</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Pv</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="nd">@P</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">P</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">Pv</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">res_agg</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">([</span><span class="n">P</span><span class="p">],</span> <span class="n">sum_partials</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Execution time aggregated version: </span><span class="si">{</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">(</span><span class="n">Pv</span><span class="p">,</span> <span class="n">sum_partials</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Execution time efficient implementation: </span><span class="si">{</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">## PLOT</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">res_agg</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;dodgerblue&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Multiplication from left to right&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">16</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Multiplication from right to left&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">16</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">();</span>
+</span></span></code></pre></div><pre class="nb-out">Running the optimization for k = 1
+Execution time aggregated version: 19.37092089653015
+Running the optimization for k = 1
+Execution time efficient implementation: 2.8942296504974365</pre>
+<figure class="nb-fig"><img src="fig-2.png" alt="Output figure 2" loading="lazy"></figure>
+<h3 id="sym"><code>sym</code></h3>
+<p>This is a boolean variable that allows one to use the asymmetric version of the algorithm. If <code>sym = False</code>, instead of optimizing over ${\rm SoftMax}(XX^T)$, two embedding matrices are used, and the loss function features the term ${\rm SoftMax}(XY^T)$, with $X \in \mathbb{R}^{n \times d}$ and $Y\in\mathbb{R}^{m \times d}$ with $m$ potentially different from $n$. In other words, this allows the user to embed a rectangular matrix $P\in\mathbb{R}^{n \times m}$ in which the rows and the columns span different spaces.</p>
+<p>We provide a simple use case from matrix completion systems. We consider the <a href="https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset"><em>RetailRocket</em> dataset</a> (Zykov et al., 2022) which contains a sequence of events collected from a commerce website. Each event is associated with a time stamp, a user id, an item id, and an event type that can be “view”, “add to cart”, or “transaction”. We create a matrix $A_{ia}$ by letting its entry be equal to $1$ if user $i$ interacted at any time with item $a$, and we let $P$ be the row-normalized version of $A$. We then suppose we only observe a fraction of the events and use embedding vectors to guess whether a non-observed edge exists or not. We train the embedding with the non-symmetric version of the <code>EDRep</code> algorithm and then we create two samples of edges: one from the test set, the other composed of random node pairs. We then compute the F1 score, assuming that if $x_i^Ty_a > 0$, then the edge exists.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># load the dataset</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;data/events.csv&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># preprocess the data</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># create an edge list between visitors and items</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">&#39;visitorid&#39;</span><span class="p">,</span> <span class="s1">&#39;itemid&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()[[</span><span class="s1">&#39;visitorid&#39;</span><span class="p">,</span> <span class="s1">&#39;itemid&#39;</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># map visitor ids to integers</span>
+</span></span><span class="line"><span class="cl"><span class="n">all_visitor_id</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">visitorid</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_visitor_id</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">visitor_mapper</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">all_visitor_id</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># map item ids to integers</span>
+</span></span><span class="line"><span class="cl"><span class="n">all_item_id</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">itemid</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_item_id</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">item_mapper</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">all_item_id</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">df</span><span class="o">.</span><span class="n">visitorid</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">visitorid</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">visitor_mapper</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span><span class="o">.</span><span class="n">itemid</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">itemid</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">item_mapper</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Pre-processed data:</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span>
+</span></span></code></pre></div><pre class="nb-out">Pre-processed data:</pre>
+<div class="nb-df">
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>visitorid</th>
+      <th>itemid</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>2145174</th>
+      <td>1407575</td>
+      <td>92255</td>
+    </tr>
+    <tr>
+      <th>2145175</th>
+      <td>1407576</td>
+      <td>36504</td>
+    </tr>
+    <tr>
+      <th>2145176</th>
+      <td>1407577</td>
+      <td>61448</td>
+    </tr>
+    <tr>
+      <th>2145177</th>
+      <td>1407578</td>
+      <td>22299</td>
+    </tr>
+    <tr>
+      <th>2145178</th>
+      <td>1407579</td>
+      <td>22895</td>
+    </tr>
+  </tbody>
+</table>
+<p>2145179 rows × 2 columns</p>
+</div>
+</div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># probability of observing an edge</span>
+</span></span><span class="line"><span class="cl"><span class="n">p</span> <span class="o">=</span> <span class="mf">0.7</span>
+</span></span><span class="line"><span class="cl"><span class="n">nrows</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">dim</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># create train and test sets</span>
+</span></span><span class="line"><span class="cl"><span class="n">train_bool</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">nrows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">df_train</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">train_bool</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">df_test</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="o">~</span><span class="n">train_bool</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># obtain the probability matrix from the train set</span>
+</span></span><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="n">csr_matrix</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df_train</span><span class="p">)),</span> <span class="p">(</span><span class="n">df_train</span><span class="o">.</span><span class="n">visitorid</span><span class="p">,</span> <span class="n">df_train</span><span class="o">.</span><span class="n">itemid</span><span class="p">)),</span> <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">m</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">A</span><span class="nd">@np.ones</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">D_1</span> <span class="o">=</span> <span class="n">diags</span><span class="p">(</span><span class="n">d</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">P</span> <span class="o">=</span> <span class="n">D_1</span><span class="nd">@A</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># compute the embeddings</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">CreateEmbedding</span><span class="p">([</span><span class="n">P</span><span class="p">],</span> <span class="n">dim</span> <span class="o">=</span> <span class="n">dim</span><span class="p">,</span> <span class="n">sym</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</span></span></code></pre></div><pre class="nb-out">Running the optimization for k = 1</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">tp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">df_test</span><span class="o">.</span><span class="n">visitorid</span><span class="p">]</span> <span class="o">*</span> <span class="n">res</span><span class="o">.</span><span class="n">Y</span><span class="p">[</span><span class="n">df_test</span><span class="o">.</span><span class="n">itemid</span><span class="p">],</span> <span class="n">axis</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="n">fp</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">tp</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">idx1</span><span class="p">,</span> <span class="n">idx2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_test</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_test</span><span class="p">))</span> 
+</span></span><span class="line"><span class="cl"><span class="n">tn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">idx1</span><span class="p">]</span> <span class="o">*</span> <span class="n">res</span><span class="o">.</span><span class="n">Y</span><span class="p">[</span><span class="n">idx2</span><span class="p">],</span> <span class="n">axis</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">fn</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">tn</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">F1</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">tp</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;F1 score: </span><span class="si">{</span><span class="n">F1</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><pre class="nb-out">F1 score: 0.7113445864413995</pre>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/edrep/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> Introduction</span></a>
+      <a class="next" href="/software/edrep/node-embeddings/"><small>Next</small><span>Use case: node embeddings <i class="fa-solid fa-arrow-right"></i></span></a>
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-main-input-and-output-of-the-function">The main input and output of the function</a></li>
+    <li><a href="#other-inputs">Other inputs</a>
+      <ul>
+        <li><a href="#sum_partials"><code>sum_partials</code></a></li>
+        <li><a href="#sym"><code>sym</code></a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

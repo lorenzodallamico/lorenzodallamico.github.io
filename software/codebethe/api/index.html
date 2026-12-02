@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API reference · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="All public functions of CoDeBetHe, in Python and Julia.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/codebethe/">
+      <img src="/img/logo_codebethe.svg?v=1794587760" alt="">
+      <span><b>CoDeBetHe</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="CoDeBetHe documentation">
+      <a href="/software/codebethe/"><span class="num">·</span>Introduction</a>
+      <a href="/software/codebethe/static-graphs/"><span class="num">1</span>Static graphs</a><a href="/software/codebethe/dynamic-graphs/"><span class="num">2</span>Time-evolving graphs</a><a href="/software/codebethe/api/" class="active" aria-current="page"><span class="num">3</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/CoDeBetHe.jl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/codebethe/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> Python package</a>
+      <a href="/software/codebethe/?lang=julia#installation"><i><svg class="icon-julia" viewBox="0 0 32 30" aria-hidden="true" width="1em" height="1em"><circle cx="8" cy="22" r="7" fill="#cb3c33"/><circle cx="16" cy="8" r="7" fill="#389826"/><circle cx="24" cy="22" r="7" fill="#9558b2"/></svg>
+</i> Julia package</a>
+      <a href="/publication/unified20/"><i class="fa-regular fa-file-lines"></i> Paper · JMLR</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/codebethe/">CoDeBetHe</a> · Chapter 3</div>
+    <h1>API reference</h1>
+    
+      <p class="lead">All public functions of CoDeBetHe, in Python and Julia.</p>
+    
+    
+      <div class="lang-switch" role="group" aria-label="Code language">
+        <span class="muted small">Code examples in</span>
+        <button type="button" data-set-lang="python"><span class="lang lang-python">Python</span></button><button type="button" data-set-lang="julia"><span class="lang lang-julia">Julia</span></button>
+      </div>
+    
+    
+
+    <div class="prose docs-prose"><p>The two packages expose the same functions with the same arguments. In Python, labels are 0-based and every random function accepts an optional <code>seed</code>. In Julia, labels are 1-based.</p>
+<div class="lang-block" data-lang="python"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">codebethe</span> <span class="kn">import</span> <span class="p">(</span><span class="n">community_detection</span><span class="p">,</span> <span class="n">dynamic_community_detection</span><span class="p">,</span>      <span class="c1"># algorithms</span>
+</span></span><span class="line"><span class="cl">                       <span class="n">matrix_C</span><span class="p">,</span> <span class="n">create_label_vector</span><span class="p">,</span> <span class="n">adjacency_matrix_DCSBM</span><span class="p">,</span>  <span class="c1"># static generators</span>
+</span></span><span class="line"><span class="cl">                       <span class="n">dynamic_label_HMM</span><span class="p">,</span> <span class="n">adjacency_matrix_DDCSBM</span><span class="p">,</span>             <span class="c1"># dynamic generators</span>
+</span></span><span class="line"><span class="cl">                       <span class="n">compute_overlap</span><span class="p">,</span> <span class="n">modularity</span><span class="p">)</span>                            <span class="c1"># utilities</span>
+</span></span></code></pre></div></div>
+
+<div class="lang-block" data-lang="julia"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">CoDeBetHe</span>
+</span></span><span class="line"><span class="cl"><span class="c"># exports: community_detection_optimal_BH, dynamic_community_detection_BH,</span>
+</span></span><span class="line"><span class="cl"><span class="c">#          matrix_C, create_label_vector, adjacency_matrix_DCSBM, adjacency_matrix_DDCSBM</span>
+</span></span></code></pre></div></div>
+
+<h2 id="community-detection">Community detection</h2>
+<h3 id="community_detection_optimal_bh"><code>community_detection_optimal_BH</code></h3>
+<p>Community detection in a static graph: Algorithm 2 of the <a href="/publication/unified20/">JMLR paper</a>.</p>
+<div class="lang-block" data-lang="python"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">community_detection</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ℓ</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ε</span><span class="o">=</span><span class="mf">2e-5</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># community_detection_optimal_BH is an alias of community_detection</span>
+</span></span></code></pre></div></div>
+
+<div class="lang-block" data-lang="julia"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">cluster</span> <span class="o">=</span> <span class="n">community_detection_optimal_BH</span><span class="p">(</span><span class="n">A</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="nb">nothing</span><span class="p">,</span> <span class="n">ℓ</span> <span class="o">=</span> <span class="nb">nothing</span><span class="p">,</span> <span class="n">ϵ</span> <span class="o">=</span> <span class="mf">2e-5</span><span class="p">,</span> <span class="n">projection</span> <span class="o">=</span> <span class="nb">true</span><span class="p">,</span> <span class="n">verbose</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</span></span></code></pre></div></div>
+
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>A</code></td>
+          <td><em>required</em></td>
+          <td>Sparse symmetric adjacency matrix ($n \times n$): <code>scipy.sparse</code> in Python, <code>SparseMatrixCSC{Float64,Int64}</code> in Julia.</td>
+      </tr>
+      <tr>
+          <td><code>k</code></td>
+          <td><code>None</code> / <code>nothing</code></td>
+          <td>Number of communities. If not given, it is estimated.</td>
+      </tr>
+      <tr>
+          <td><code>ℓ</code></td>
+          <td><code>None</code> / <code>nothing</code></td>
+          <td>Ground-truth labels. If given, the overlap is computed.</td>
+      </tr>
+      <tr>
+          <td><code>ε</code> / <code>ϵ</code></td>
+          <td><code>2e-5</code></td>
+          <td>Precision of the solver.</td>
+      </tr>
+      <tr>
+          <td><code>projection</code></td>
+          <td><code>True</code></td>
+          <td>Project the rows of the embedding onto the unit sphere before k-means.</td>
+      </tr>
+      <tr>
+          <td><code>verbose</code></td>
+          <td><code>1</code></td>
+          <td><code>0</code>: silent, <code>1</code>: some information, <code>2</code>: all information.</td>
+      </tr>
+      <tr>
+          <td><code>seed</code></td>
+          <td><code>None</code></td>
+          <td>Python only: random seed.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Returns</strong> an object with fields:</p>
+<ul>
+<li><code>ℓ</code>: estimated labels (array of size $n$);</li>
+<li><code>k</code>: number of communities;</li>
+<li><code>overlap</code>: overlap with the ground truth (if <code>ℓ</code> was given);</li>
+<li><code>modularity</code>: modularity of the partition;</li>
+<li><code>ζ</code>: the values $\zeta_p$, $2 \le p \le k$, of the Bethe-Hessian parameters;</li>
+<li><code>Y</code>: Python only, the $n \times (k-1)$ informative eigenvectors used for k-means.</li>
+</ul>
+<h3 id="dynamic_community_detection_bh"><code>dynamic_community_detection_BH</code></h3>
+<p>Community detection in a time-evolving graph: Algorithm 1 of the <a href="/publication/dbh20/">NeurIPS 2020 paper</a>.</p>
+<div class="lang-block" data-lang="python"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">dynamic_community_detection</span><span class="p">(</span><span class="n">AT</span><span class="p">,</span> <span class="n">η</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">ℓ_T</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">approx_embedding</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># dynamic_community_detection_BH is an alias of dynamic_community_detection</span>
+</span></span></code></pre></div></div>
+
+<div class="lang-block" data-lang="julia"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">cluster</span> <span class="o">=</span> <span class="n">dynamic_community_detection_BH</span><span class="p">(</span><span class="n">AT</span><span class="p">,</span> <span class="n">η</span><span class="p">,</span> <span class="n">k</span><span class="p">;</span> <span class="n">ℓ_T</span> <span class="o">=</span> <span class="nb">nothing</span><span class="p">,</span> <span class="n">approx_embedding</span> <span class="o">=</span> <span class="nb">false</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">nothing</span><span class="p">,</span> <span class="n">verbose</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</span></span></code></pre></div></div>
+
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>AT</code></td>
+          <td><em>required</em></td>
+          <td>The $T$ sparse adjacency matrices, one per snapshot, on the same $n$ nodes.</td>
+      </tr>
+      <tr>
+          <td><code>η</code></td>
+          <td><em>required</em></td>
+          <td>Label persistence, in $[0, 1)$.</td>
+      </tr>
+      <tr>
+          <td><code>k</code></td>
+          <td><em>required</em></td>
+          <td>Number of communities.</td>
+      </tr>
+      <tr>
+          <td><code>ℓ_T</code></td>
+          <td><code>None</code> / <code>nothing</code></td>
+          <td>Ground-truth labels ($T \times n$). If given, the overlap is computed.</td>
+      </tr>
+      <tr>
+          <td><code>approx_embedding</code></td>
+          <td><code>False</code></td>
+          <td>Compute the embedding with the Chebyshev polynomial approximation (Algorithm 2 of the paper): faster for large $nT$.</td>
+      </tr>
+      <tr>
+          <td><code>m</code></td>
+          <td><code>None</code> / <code>nothing</code></td>
+          <td>Order of the polynomial approximation. If not given, it is chosen adaptively.</td>
+      </tr>
+      <tr>
+          <td><code>verbose</code></td>
+          <td><code>1</code></td>
+          <td><code>0</code>: silent, <code>1</code>: some information, <code>2</code>: all information.</td>
+      </tr>
+      <tr>
+          <td><code>seed</code></td>
+          <td><code>None</code></td>
+          <td>Python only: random seed.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Returns</strong> an object with fields:</p>
+<ul>
+<li><code>ℓ</code>: estimated labels, matched across time ($T \times n$ array: row $t$ contains the labels at time $t$);</li>
+<li><code>overlap</code>: overlap with the ground truth at each time (if <code>ℓ_T</code> was given);</li>
+<li><code>modularity</code>: modularity at each time.</li>
+</ul>
+<h2 id="graph-generators">Graph generators</h2>
+<h3 id="matrix_c"><code>matrix_C</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">C = matrix_C(c_out, c, f, π_v)
+</span></span></code></pre></div><p>Class affinity matrix $C \in \mathbb{R}^{k \times k}$ such that $C\,{\rm diag}(\pi)$ has the all-ones vector as leading eigenvector, with eigenvalue $c$.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>c_out</code></td>
+          <td>Average value of the off-diagonal terms of $C$.</td>
+      </tr>
+      <tr>
+          <td><code>c</code></td>
+          <td>Leading eigenvalue of $C\,{\rm diag}(\pi)$: the expected average degree.</td>
+      </tr>
+      <tr>
+          <td><code>f</code></td>
+          <td>Relative fluctuation of the off-diagonal terms (<code>0</code> makes them all equal).</td>
+      </tr>
+      <tr>
+          <td><code>π_v</code></td>
+          <td>Community proportions (size $k$, summing to 1).</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="create_label_vector"><code>create_label_vector</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ℓ = create_label_vector(n, k, π_v)
+</span></span></code></pre></div><p>Label vector of size $n$ in which a fraction <code>π_v[a]</code> of the nodes belongs to community $a$.</p>
+<h3 id="adjacency_matrix_dcsbm"><code>adjacency_matrix_DCSBM</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">A = adjacency_matrix_DCSBM(C, c, ℓ, θ)
+</span></span></code></pre></div><p>Sparse symmetric adjacency matrix of a graph drawn from the degree-corrected stochastic block model, with affinity matrix <code>C</code>, average degree <code>c</code>, labels <code>ℓ</code> and degree correction <code>θ</code> (the expected degree of node $i$ is proportional to $\theta_i$).</p>
+<h3 id="adjacency_matrix_ddcsbm"><code>adjacency_matrix_DDCSBM</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">AT, ℓ_T = adjacency_matrix_DDCSBM(T, C, c, η, θ, π_v)
+</span></span></code></pre></div><p>Sequence of $T$ adjacency matrices drawn from the dynamical degree-corrected stochastic block model, with label persistence <code>η</code>, and the corresponding $T \times n$ labels <code>ℓ_T</code>.</p>
+<h3 id="dynamic_label_hmm"><code>dynamic_label_HMM</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ℓ_T = dynamic_label_HMM(η, T, k, n, π_v)
+</span></span></code></pre></div><p>Labels evolving in time with persistence <code>η</code> (the Markov process of the D-DCSBM). Exported in Python only.</p>
+<h2 id="utilities-python">Utilities (Python)</h2>
+<p>The Python package also exposes:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Function</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>compute_overlap(ℓ, estimated_labels)</code></td>
+          <td>Overlap between the ground-truth and the estimated labels, after matching them: $({\rm accuracy} - 1/k)/(1 - 1/k)$.</td>
+      </tr>
+      <tr>
+          <td><code>modularity(A, est_ℓ)</code></td>
+          <td>Newman&rsquo;s modularity of a partition.</td>
+      </tr>
+      <tr>
+          <td><code>CD_BH(A, k=None, verbose=0)</code></td>
+          <td>Returns the tuple <code>(ℓ, k, modularity, ζ)</code>: a drop-in replacement for the former PyJulia bridge.</td>
+      </tr>
+      <tr>
+          <td><code>estimate_number_of_clusters(ρ, A)</code></td>
+          <td>Number of communities, estimated from the regularized Laplacian.</td>
+      </tr>
+      <tr>
+          <td><code>match_labels(ℓ)</code></td>
+          <td>Relabels the communities at each time to match those at the previous time.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/codebethe/dynamic-graphs/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> Time-evolving graphs</span></a>
+      
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#community-detection">Community detection</a>
+      <ul>
+        <li><a href="#community_detection_optimal_bh"><code>community_detection_optimal_BH</code></a></li>
+        <li><a href="#dynamic_community_detection_bh"><code>dynamic_community_detection_BH</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#graph-generators">Graph generators</a>
+      <ul>
+        <li><a href="#matrix_c"><code>matrix_C</code></a></li>
+        <li><a href="#create_label_vector"><code>create_label_vector</code></a></li>
+        <li><a href="#adjacency_matrix_dcsbm"><code>adjacency_matrix_DCSBM</code></a></li>
+        <li><a href="#adjacency_matrix_ddcsbm"><code>adjacency_matrix_DDCSBM</code></a></li>
+        <li><a href="#dynamic_label_hmm"><code>dynamic_label_HMM</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#utilities-python">Utilities (Python)</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

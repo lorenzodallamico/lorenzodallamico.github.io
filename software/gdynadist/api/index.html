@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API reference · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="The Graphs4Distance and TGraph classes of GDynaDist.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/gdynadist/">
+      <img src="/img/logo_gdynadist.svg?v=1794586789" alt="">
+      <span><b>G-DynaDist</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="G-DynaDist documentation">
+      <a href="/software/gdynadist/"><span class="num">·</span>Introduction</a>
+      <a href="/software/gdynadist/quick-start/"><span class="num">1</span>Quick start</a><a href="/software/gdynadist/user-guide/"><span class="num">2</span>User guide</a><a href="/software/gdynadist/experiments/"><span class="num">3</span>Experiments</a><a href="/software/gdynadist/api/" class="active" aria-current="page"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/G-DynaDist" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/GDynaDist/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/gdynadist/"><i class="fa-regular fa-file-lines"></i> Paper · Nat. Commun.</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/gdynadist/">G-DynaDist</a> · Chapter 4</div>
+    <h1>API reference</h1>
+    
+      <p class="lead">The Graphs4Distance and TGraph classes of GDynaDist.</p>
+    
+    
+    
+
+    <div class="prose docs-prose"><p>The package exposes two classes:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">GDynaDist</span> <span class="kn">import</span> <span class="n">Graphs4Distance</span><span class="p">,</span> <span class="n">TGraph</span>
+</span></span></code></pre></div><p>You normally only interact with <code>Graphs4Distance</code>, which stores all graphs and computes the embeddings and distances. Each loaded graph is stored as a <code>TGraph</code>.</p>
+<h2 id="graphs4distance"><code>Graphs4Distance</code></h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Graphs4Distance</span><span class="p">(</span><span class="n">verbose</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">dim</span> <span class="o">=</span> <span class="mi">32</span><span class="p">,</span> <span class="n">n_epochs</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">eta</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">seed</span> <span class="o">=</span> <span class="mi">123</span><span class="p">)</span>
+</span></span></code></pre></div><table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>verbose</code></td>
+          <td>int</td>
+          <td><code>2</code></td>
+          <td>Verbosity level: <code>0</code> prints nothing, <code>1</code> prints some messages, <code>2</code> is the most verbose.</td>
+      </tr>
+      <tr>
+          <td><code>dim</code></td>
+          <td>int</td>
+          <td><code>32</code></td>
+          <td>Embedding dimension.</td>
+      </tr>
+      <tr>
+          <td><code>n_epochs</code></td>
+          <td>int</td>
+          <td><code>30</code></td>
+          <td>Number of training epochs to obtain the embeddings.</td>
+      </tr>
+      <tr>
+          <td><code>k</code></td>
+          <td>int</td>
+          <td><code>1</code></td>
+          <td>Order of the Gaussian approximation of <a href="/software/edrep/">EDRep</a>.</td>
+      </tr>
+      <tr>
+          <td><code>eta</code></td>
+          <td>float</td>
+          <td><code>0.8</code></td>
+          <td>Learning rate.</td>
+      </tr>
+      <tr>
+          <td><code>seed</code></td>
+          <td>int</td>
+          <td><code>123</code></td>
+          <td>Seed of the random number generator.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Attributes:</strong> the parameters above, plus <code>graphs</code>, a dictionary of <code>TGraph</code> objects indexed by the graph names.</p>
+<h3 id="loaddataset"><code>LoadDataset</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df_</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">nodes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">taumin</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">t_agg</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="nb">format</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">symmetric</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</span></span></code></pre></div><p>Loads and preprocesses a temporal graph and stores it in <code>Data.graphs[name]</code>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>df_</code></td>
+          <td><code>pandas.DataFrame</code></td>
+          <td><em>required</em></td>
+          <td>Temporal edge list with columns <code>i</code>, <code>j</code>, <code>t</code> (an interaction between <code>i</code> and <code>j</code> starting at time <code>t</code>). It may also have a column <code>tau</code> (the duration of the interaction) <strong>or</strong> a column <code>w</code> (a weight, for instantaneous interactions).</td>
+      </tr>
+      <tr>
+          <td><code>name</code></td>
+          <td>str, int or float</td>
+          <td><em>required</em></td>
+          <td>Unique identifier of the graph.</td>
+      </tr>
+      <tr>
+          <td><code>nodes</code></td>
+          <td>array</td>
+          <td><code>None</code></td>
+          <td>List of nodes. By default, nodes are inferred from the edge list; passing them explicitly lets you include nodes that never interact.</td>
+      </tr>
+      <tr>
+          <td><code>taumin</code></td>
+          <td>int</td>
+          <td><code>None</code></td>
+          <td>With the $(i,j,t,\tau)$ format, discretizes time. Defaults to the shortest $\tau$.</td>
+      </tr>
+      <tr>
+          <td><code>t_agg</code></td>
+          <td>float</td>
+          <td><code>1.0</code></td>
+          <td>Time aggregation: interactions within the same window are considered simultaneous. Use it to reduce the number of snapshots (and speed up the computation) and to choose the time scale of the analysis.</td>
+      </tr>
+      <tr>
+          <td><code>format</code></td>
+          <td>str</td>
+          <td><code>None</code></td>
+          <td><code>datetime</code> format of the <code>t</code> column, e.g. <code>'%Y-%m-%d %H:%M:%S'</code>. Leave <code>None</code> if time is numeric.</td>
+      </tr>
+      <tr>
+          <td><code>symmetric</code></td>
+          <td>bool</td>
+          <td><code>True</code></td>
+          <td><code>True</code> for undirected graphs, <code>False</code> for directed ones.</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="graphdynamicembedding"><code>GraphDynamicEmbedding</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Data</span><span class="o">.</span><span class="n">GraphDynamicEmbedding</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">keep_graph</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</span></span></code></pre></div><p>Computes the embedding of a temporal graph with EDRep and stores it in <code>Data.graphs[name].X</code>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>name</code></td>
+          <td>str, int or float</td>
+          <td><em>required</em></td>
+          <td>Identifier of the graph.</td>
+      </tr>
+      <tr>
+          <td><code>keep_graph</code></td>
+          <td>bool</td>
+          <td><code>False</code></td>
+          <td>If <code>False</code>, the dataframe of the temporal graph is deleted after the embedding is computed, to save memory.</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="getdistance"><code>GetDistance</code></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Data</span><span class="o">.</span><span class="n">GetDistance</span><span class="p">(</span><span class="n">name_1</span><span class="p">,</span> <span class="n">name_2</span><span class="p">,</span> <span class="n">distance_type</span> <span class="o">=</span> <span class="s1">&#39;unmatched&#39;</span><span class="p">,</span> <span class="n">node_mapping</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+</span></span></code></pre></div><p>Computes the distance between two loaded graphs. Embeddings are computed first if needed.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>name_1</code>, <code>name_2</code></td>
+          <td>str, int or float</td>
+          <td><em>required</em></td>
+          <td>Identifiers of the two graphs.</td>
+      </tr>
+      <tr>
+          <td><code>distance_type</code></td>
+          <td>str</td>
+          <td><code>'unmatched'</code></td>
+          <td><code>'unmatched'</code> or <code>'matched'</code>.</td>
+      </tr>
+      <tr>
+          <td><code>node_mapping</code></td>
+          <td>dict or <code>'Same'</code></td>
+          <td><code>None</code></td>
+          <td>Required for the matched distance: the known bijective mapping between the nodes of the first and second graph, or <code>'Same'</code> if they share the same node labels.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Returns</strong> the distance (float).</p>
+<h2 id="tgraph"><code>TGraph</code></h2>
+<p>Container of a preprocessed temporal graph, accessible as <code>Data.graphs[name]</code>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Attribute</th>
+          <th>Type</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>df</code></td>
+          <td><code>pandas.DataFrame</code></td>
+          <td>Preprocessed temporal edge list (deleted after embedding unless <code>keep_graph = True</code>).</td>
+      </tr>
+      <tr>
+          <td><code>NodeMapper</code></td>
+          <td>dict</td>
+          <td>Maps the node ids to integers $0, \dots, n-1$, the row indices of the embedding.</td>
+      </tr>
+      <tr>
+          <td><code>n</code></td>
+          <td>int</td>
+          <td>Number of nodes.</td>
+      </tr>
+      <tr>
+          <td><code>T</code></td>
+          <td>int</td>
+          <td>Number of snapshots.</td>
+      </tr>
+      <tr>
+          <td><code>t_agg</code></td>
+          <td>float</td>
+          <td>Aggregation parameter.</td>
+      </tr>
+      <tr>
+          <td><code>taumin</code></td>
+          <td>float</td>
+          <td>Shortest interaction duration used.</td>
+      </tr>
+      <tr>
+          <td><code>X</code></td>
+          <td>array</td>
+          <td>Embedding matrix (after <code>GraphDynamicEmbedding</code>).</td>
+      </tr>
+      <tr>
+          <td><code>symmetric</code></td>
+          <td>bool</td>
+          <td>Whether the graph is undirected.</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/gdynadist/experiments/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> Experiments</span></a>
+      
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#graphs4distance"><code>Graphs4Distance</code></a>
+      <ul>
+        <li><a href="#loaddataset"><code>LoadDataset</code></a></li>
+        <li><a href="#graphdynamicembedding"><code>GraphDynamicEmbedding</code></a></li>
+        <li><a href="#getdistance"><code>GetDistance</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#tgraph"><code>TGraph</code></a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

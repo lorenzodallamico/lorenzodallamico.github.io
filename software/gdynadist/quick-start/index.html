@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="Compute the distance between two temporal graphs in a few lines of code.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/gdynadist/">
+      <img src="/img/logo_gdynadist.svg?v=1794586789" alt="">
+      <span><b>G-DynaDist</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="G-DynaDist documentation">
+      <a href="/software/gdynadist/"><span class="num">·</span>Introduction</a>
+      <a href="/software/gdynadist/quick-start/" class="active" aria-current="page"><span class="num">1</span>Quick start</a><a href="/software/gdynadist/user-guide/"><span class="num">2</span>User guide</a><a href="/software/gdynadist/experiments/"><span class="num">3</span>Experiments</a><a href="/software/gdynadist/api/"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/G-DynaDist" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/GDynaDist/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/gdynadist/"><i class="fa-regular fa-file-lines"></i> Paper · Nat. Commun.</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/gdynadist/">G-DynaDist</a> · Chapter 1</div>
+    <h1>Quick start</h1>
+    
+      <p class="lead">Compute the distance between two temporal graphs in a few lines of code.</p>
+    
+    
+    
+
+    <div class="prose docs-prose"><p>This is a minimal example to introduce the main functions, meant to be copied and adapted. All inputs and parameters are discussed in depth in the <a href="/software/gdynadist/user-guide/"><strong>User guide</strong></a>.</p>
+<h2 id="installation">Installation</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">pip install gdynadist
+</span></span></code></pre></div><h2 id="basic-use">Basic use</h2>
+<p>Temporal graphs are represented as <code>pandas</code> dataframes of temporal edges with columns <code>i</code>, <code>j</code>, <code>t</code> (see <a href="/software/gdynadist/user-guide/#data-formats">the supported formats</a>).</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">GDynaDist</span> <span class="kn">import</span> <span class="n">Graphs4Distance</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># load the two temporal graphs to compare</span>
+</span></span><span class="line"><span class="cl"><span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;df1.csv&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;df2.csv&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># initialize the Data class</span>
+</span></span><span class="line"><span class="cl"><span class="n">Data</span> <span class="o">=</span> <span class="n">Graphs4Distance</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># add the two graphs to the Data class and give them a name</span>
+</span></span><span class="line"><span class="cl"><span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="s1">&#39;first_graph&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="s1">&#39;second_graph&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># compute the distance between the two graphs</span>
+</span></span><span class="line"><span class="cl"><span class="n">unmatched_distance</span> <span class="o">=</span> <span class="n">Data</span><span class="o">.</span><span class="n">GetDistance</span><span class="p">(</span><span class="s1">&#39;first_graph&#39;</span><span class="p">,</span> <span class="s1">&#39;second_graph&#39;</span><span class="p">,</span> <span class="n">distance_type</span> <span class="o">=</span> <span class="s1">&#39;unmatched&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><p>To compute the <code>matched</code> distance, you must specify the known bijective mapping between the nodes of the two graphs as a dictionary. If the two graphs use the same node labels, simply write</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">matched_distance</span> <span class="o">=</span> <span class="n">Data</span><span class="o">.</span><span class="n">GetDistance</span><span class="p">(</span><span class="s1">&#39;first_graph&#39;</span><span class="p">,</span> <span class="s1">&#39;second_graph&#39;</span><span class="p">,</span> <span class="n">distance_type</span> <span class="o">=</span> <span class="s1">&#39;matched&#39;</span><span class="p">,</span> <span class="n">node_mapping</span> <span class="o">=</span> <span class="s1">&#39;Same&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><div class="callout callout-note"><div class="callout-title"><i class="fa-solid fa-circle-info"></i> Note</div>
+<p><code>Graphs4Distance</code> and <code>LoadDataset</code> have several parameters that can be tuned to speed up the computation and reduce memory usage. See the <a href="/software/gdynadist/user-guide/"><strong>User guide</strong></a> for all of them.</p>
+</div>
+<div class="callout callout-warning"><div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> Important</div>
+<p>A distance is an absolute measure of similarity, not a relative one. When using it for temporal graph analysis, always compare it with a baseline (for instance, a null model) to understand whether two graphs are more or less similar than expected. See the <a href="/software/gdynadist/experiments/"><strong>Experiments</strong></a> for examples.</p>
+</div>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/gdynadist/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> Introduction</span></a>
+      <a class="next" href="/software/gdynadist/user-guide/"><small>Next</small><span>User guide <i class="fa-solid fa-arrow-right"></i></span></a>
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#basic-use">Basic use</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

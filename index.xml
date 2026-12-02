@@ -1,208 +1,273 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Lorenzo Dall&#39;Amico</title>
-    <link>/</link>
-      <atom:link href="/index.xml" rel="self" type="application/rss+xml" />
-    <description>Lorenzo Dall&#39;Amico</description>
-    <generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-us</language><lastBuildDate>Wed, 27 May 2026 00:00:00 +0000</lastBuildDate>
-    <image>
-      <url>/images/icon_hu_10c2cab00f70a654.png</url>
-      <title>Lorenzo Dall&#39;Amico</title>
-      <link>/</link>
-    </image>
-    
+    <link>https://lorenzodallamico.github.io/</link>
+    <description>Recent content on Lorenzo Dall&#39;Amico</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <managingEditor>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</managingEditor>
+    <webMaster>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</webMaster>
+    <lastBuildDate>Mon, 12 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://lorenzodallamico.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Quick start</title>
+      <link>https://lorenzodallamico.github.io/software/gdynadist/quick-start/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/gdynadist/quick-start/</guid>
+      <description>&lt;p&gt;This is a minimal example to introduce the main functions, meant to be copied and adapted. All inputs and parameters are discussed in depth in the &lt;a href=&#34;https://lorenzodallamico.github.io/software/gdynadist/user-guide/&#34;&gt;&lt;strong&gt;User guide&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pip install gdynadist&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;basic-use&#34;&gt;Basic use&lt;/h2&gt;&#xA;&lt;p&gt;Temporal graphs are represented as &lt;code&gt;pandas&lt;/code&gt; dataframes of temporal edges with columns &lt;code&gt;i&lt;/code&gt;, &lt;code&gt;j&lt;/code&gt;, &lt;code&gt;t&lt;/code&gt; (see &lt;a href=&#34;https://lorenzodallamico.github.io/software/gdynadist/user-guide/#data-formats&#34;&gt;the supported formats&lt;/a&gt;).&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;pandas&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;as&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;pd&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;GDynaDist&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Graphs4Distance&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# load the two temporal graphs to compare&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;df1&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;pd&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;read_csv&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;df1.csv&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;df2&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;pd&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;read_csv&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;df2.csv&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# initialize the Data class&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Data&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Graphs4Distance&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;()&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# add the two graphs to the Data class and give them a name&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Data&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;LoadDataset&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;df1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;first_graph&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Data&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;LoadDataset&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;df2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;second_graph&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# compute the distance between the two graphs&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;unmatched_distance&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Data&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;GetDistance&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;first_graph&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;second_graph&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;distance_type&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;unmatched&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;To compute the &lt;code&gt;matched&lt;/code&gt; distance, you must specify the known bijective mapping between the nodes of the two graphs as a dictionary. If the two graphs use the same node labels, simply write&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Static graphs</title>
+      <link>https://lorenzodallamico.github.io/software/codebethe/static-graphs/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/codebethe/static-graphs/</guid>
+      <description>&lt;h2 id=&#34;the-degree-corrected-stochastic-block-model&#34;&gt;The degree-corrected stochastic block model&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;CoDeBetHe&lt;/code&gt; generates graphs with communities from the &lt;strong&gt;degree-corrected stochastic block model&lt;/strong&gt; (DC-SBM). Let $\mathcal{G}$ be a graph with $n$ nodes and $k$ communities, with label vector $\ell \in \{1,\dots,k\}^n$ and adjacency matrix $A \in \{0,1\}^{n\times n}$, where $A_{ij}=1$ if and only if $(ij)$ is an edge. The edges are drawn independently with probability&lt;/p&gt;&#xA;$$&#xA;\mathbb{P}(A_{ij} = 1 \,|\, \ell_i,\ell_j) = \theta_i\theta_j \frac{C_{\ell_i\ell_j}}{n}.&#xA;$$&lt;ul&gt;&#xA;&lt;li&gt;The vector $\theta \in \mathbb{R}^n$, with $\frac{1}{n}\sum_i\theta_i = 1$, sets the expected degree of each node, so it can reproduce any degree distribution.&lt;/li&gt;&#xA;&lt;li&gt;The matrix $C\in\mathbb{R}^{k\times k}$ contains the affinity $C_{ab}$ between communities $a$ and $b$.&lt;/li&gt;&#xA;&lt;li&gt;The vector $\pi \in \mathbb{R}^k$ contains the fraction of nodes in each community, with $\sum_a \pi_a = 1$.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&lt;img src=&#34;dcsbm.png&#34; alt=&#34;Adjacency matrix of a DC-SBM graph with four communities of different sizes: edges inside each community are coloured, edges between communities are grey.&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Using EDRep</title>
+      <link>https://lorenzodallamico.github.io/software/edrep/using-edrep/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/edrep/using-edrep/</guid>
+      <description>&lt;p&gt;We focus on the main function of this package, &lt;code&gt;CreateEmbedding&lt;/code&gt;, which is the implementation of Algorithm 1 of our &lt;a href=&#34;https://openreview.net/pdf?id=9M4NKMZOPu&#34;&gt;&lt;strong&gt;paper&lt;/strong&gt;&lt;/a&gt;. The function is called in the following way&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;res&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;CreateEmbedding&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;Pv&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Here &lt;code&gt;Pv&lt;/code&gt; is a list of scipy sparse arrays. The &lt;code&gt;EDRep&lt;/code&gt; algorithm generates an embedding from a probability matrix &lt;code&gt;P&lt;/code&gt;. In this case, we should write &lt;code&gt;Pv = [P]&lt;/code&gt;. The sparsity of &lt;code&gt;P&lt;/code&gt; is crucial to keep high efficiency. Suppose that &lt;code&gt;P&lt;/code&gt; can be written as the product of sparse matrices ($P = P_3P_2P_1$). Even if all the matrices in the product are sparse, &lt;code&gt;P&lt;/code&gt; can be dense. In our implementation, we explicitly consider this factorization as a possible input and would have &lt;code&gt;Pv = [P1, P2, P3]&lt;/code&gt;. This allows a much faster implementation. We now show this on some synthetic data.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Time-evolving graphs</title>
+      <link>https://lorenzodallamico.github.io/software/codebethe/dynamic-graphs/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/codebethe/dynamic-graphs/</guid>
+      <description>&lt;h2 id=&#34;the-dynamical-degree-corrected-stochastic-block-model&#34;&gt;The dynamical degree-corrected stochastic block model&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;CoDeBetHe&lt;/code&gt; generates time-evolving graphs with communities from the &lt;strong&gt;dynamical degree-corrected stochastic block model&lt;/strong&gt; (D-DCSBM). A dynamical graph $\{\mathcal{G}_t\}_{t=1,\dots,T}$ is a sequence of $T$ snapshots on the same $n$ nodes, with label vectors $\ell_t \in \{1,\dots,k\}^n$ and adjacency matrices $A^{(t)}$. The labels at $t = 1$ are assigned so that a fraction $\pi_a$ of the nodes is in community $a$. They then evolve according to the Markov process&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Use case: node embeddings</title>
+      <link>https://lorenzodallamico.github.io/software/edrep/node-embeddings/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/edrep/node-embeddings/</guid>
+      <description>&lt;p&gt;The &lt;code&gt;EDRep&lt;/code&gt; algorithm has a natural application to graph node embeddings. In fact, the probability matrix $P$ can be interpreted as a row-normalized graph adjacency matrix or as the limiting probability distribution of random walks on the graph. As such, &lt;code&gt;EDRep&lt;/code&gt; can be efficiently adopted as an alternative to &lt;code&gt;DeepWalk&lt;/code&gt;. Moreover, our framing allows us to easily create embeddings for weighted and directed graphs which are often hard to deal with.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>User guide</title>
+      <link>https://lorenzodallamico.github.io/software/gdynadist/user-guide/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/gdynadist/user-guide/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Our package allows one to compute a distance between pairs of temporal graphs. The package relies on &lt;code&gt;pandas&lt;/code&gt; to represent graphs as a sequence of temporal edge lists. We allow three formats to represent temporal edges:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;$(i,j,t)$: this notation means that node $i$ interacts with node $j$ at time $t$. Here, time is a discrete quantity, and each interaction lasts exactly one time unit.&lt;/li&gt;&#xA;&lt;li&gt;$(i, j, t, \tau)$: this notation denotes an interaction between node $i$ and node $j$ starting at time $t$ and lasting a duration $\tau$. In this case, time can be continuous.&lt;/li&gt;&#xA;&lt;li&gt;$(i, j, t, w)$: similarly to the first notation, time is discrete, and each edge has an additional weight.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;div class=&#34;callout callout-note&#34;&gt;&lt;div class=&#34;callout-title&#34;&gt;&lt;i class=&#34;fa-solid fa-circle-info&#34;&gt;&lt;/i&gt; Note&lt;/div&gt;&#xA;&lt;p&gt;As we will show in the following, time can be expressed both as a number (float or integer) &amp;ndash; corresponding to a quantity of time units (seconds, for instance) &amp;ndash; or in a date-time format (using a string).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>API reference</title>
+      <link>https://lorenzodallamico.github.io/software/codebethe/api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/codebethe/api/</guid>
+      <description>&lt;p&gt;The two packages expose the same functions with the same arguments. In Python, labels are 0-based and every random function accepts an optional &lt;code&gt;seed&lt;/code&gt;. In Julia, labels are 1-based.&lt;/p&gt;&#xA;&lt;div class=&#34;lang-block&#34; data-lang=&#34;python&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;codebethe&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;community_detection&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dynamic_community_detection&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;      &lt;span class=&#34;c1&#34;&gt;# algorithms&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                       &lt;span class=&#34;n&#34;&gt;matrix_C&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;create_label_vector&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;adjacency_matrix_DCSBM&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;  &lt;span class=&#34;c1&#34;&gt;# static generators&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                       &lt;span class=&#34;n&#34;&gt;dynamic_label_HMM&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;adjacency_matrix_DDCSBM&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;             &lt;span class=&#34;c1&#34;&gt;# dynamic generators&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                       &lt;span class=&#34;n&#34;&gt;compute_overlap&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;modularity&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;                            &lt;span class=&#34;c1&#34;&gt;# utilities&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&#xA;&lt;div class=&#34;lang-block&#34; data-lang=&#34;julia&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-julia&#34; data-lang=&#34;julia&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;using&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;CoDeBetHe&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;# exports: community_detection_optimal_BH, dynamic_community_detection_BH,&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c&#34;&gt;#          matrix_C, create_label_vector, adjacency_matrix_DCSBM, adjacency_matrix_DDCSBM&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&#xA;&lt;h2 id=&#34;community-detection&#34;&gt;Community detection&lt;/h2&gt;&#xA;&lt;h3 id=&#34;community_detection_optimal_bh&#34;&gt;&lt;code&gt;community_detection_optimal_BH&lt;/code&gt;&lt;/h3&gt;&#xA;&lt;p&gt;Community detection in a static graph: Algorithm 2 of the &lt;a href=&#34;https://lorenzodallamico.github.io/publication/unified20/&#34;&gt;JMLR paper&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;div class=&#34;lang-block&#34; data-lang=&#34;python&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;res&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;community_detection&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;A&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;kc&#34;&gt;None&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ℓ&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;kc&#34;&gt;None&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ε&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mf&#34;&gt;2e-5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;projection&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;kc&#34;&gt;True&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;verbose&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;seed&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;kc&#34;&gt;None&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# community_detection_optimal_BH is an alias of community_detection&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&#xA;&lt;div class=&#34;lang-block&#34; data-lang=&#34;julia&#34;&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-julia&#34; data-lang=&#34;julia&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;cluster&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;community_detection_optimal_BH&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;A&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;k&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;nothing&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ℓ&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;nothing&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ϵ&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;2e-5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;projection&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;true&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;verbose&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;Parameter&lt;/th&gt;&#xA;          &lt;th&gt;Default&lt;/th&gt;&#xA;          &lt;th&gt;Description&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;A&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;em&gt;required&lt;/em&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Sparse symmetric adjacency matrix ($n \times n$): &lt;code&gt;scipy.sparse&lt;/code&gt; in Python, &lt;code&gt;SparseMatrixCSC{Float64,Int64}&lt;/code&gt; in Julia.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;k&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;None&lt;/code&gt; / &lt;code&gt;nothing&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Number of communities. If not given, it is estimated.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;ℓ&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;None&lt;/code&gt; / &lt;code&gt;nothing&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Ground-truth labels. If given, the overlap is computed.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;ε&lt;/code&gt; / &lt;code&gt;ϵ&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;2e-5&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Precision of the solver.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;projection&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;True&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Project the rows of the embedding onto the unit sphere before k-means.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;verbose&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;1&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;0&lt;/code&gt;: silent, &lt;code&gt;1&lt;/code&gt;: some information, &lt;code&gt;2&lt;/code&gt;: all information.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;seed&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;None&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Python only: random seed.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;&lt;strong&gt;Returns&lt;/strong&gt; an object with fields:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Estimating the SoftMax normalization</title>
+      <link>https://lorenzodallamico.github.io/software/edrep/softmax-normalization/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/edrep/softmax-normalization/</guid>
+      <description>&lt;p&gt;Here we show how to use the &lt;code&gt;computeZest&lt;/code&gt; function of the &lt;code&gt;EDRep&lt;/code&gt; package that computes the normalization constants&lt;/p&gt;&#xA;$$&#xA;Z_i = \sum_{j = 1}^n e^{x_i^Tx_j}&#xA;$$&lt;p&gt;The function is called as&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;res&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;computeZest&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;X&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;indices&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;k&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;where &lt;code&gt;X&lt;/code&gt; is an array containing in its rows the vectors $x_i$, and &lt;code&gt;indices&lt;/code&gt; is the set of indices $i$ for which $Z_i$ has to be returned.&lt;/p&gt;&#xA;&lt;div class=&#34;callout callout-note&#34;&gt;&lt;div class=&#34;callout-title&#34;&gt;&lt;i class=&#34;fa-solid fa-circle-info&#34;&gt;&lt;/i&gt; Note&lt;/div&gt;&#xA;&lt;p&gt;Our estimation method can compute $Z_i$ for all indices in parallel. In this case, set &lt;code&gt;indices = np.arange(n)&lt;/code&gt;, where &lt;code&gt;n&lt;/code&gt; is the number of rows of &lt;code&gt;X&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Experiments</title>
+      <link>https://lorenzodallamico.github.io/software/gdynadist/experiments/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/gdynadist/experiments/</guid>
+      <description>&lt;p&gt;In this page, we showcase a couple of practical use examples inspired by our &lt;a href=&#34;https://www.nature.com/articles/s41467-024-54280-4&#34;&gt;&lt;strong&gt;article&lt;/strong&gt;&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;unmatched-distance-between-graph-randomizations&#34;&gt;Unmatched distance between graph randomizations&lt;/h2&gt;&#xA;&lt;p&gt;In the first example, we load a proximity graph and generate two families of random graphs obtained by randomizing the time index (see the function &lt;code&gt;TimeRdn&lt;/code&gt; below) and by randomizing the order in which the snapshots appear (see the function &lt;code&gt;SequenceRdn&lt;/code&gt; below). For each randomization, we generate $250$ graphs. We then compute a $500 \times 500$ distance matrix between all graph pairs, and we then use this matrix to cluster the graphs according to their randomization class. For simplicity, we visualize the clusters by deploying the &lt;code&gt;umap&lt;/code&gt; algorithm.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>API reference</title>
+      <link>https://lorenzodallamico.github.io/software/edrep/api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/edrep/api/</guid>
+      <description>&lt;p&gt;The package exposes three functions:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;EDRep&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;CreateEmbedding&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;NodeEmbedding&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;computeZest&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;createembedding&#34;&gt;&lt;code&gt;CreateEmbedding&lt;/code&gt;&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;CreateEmbedding&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;Pv&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dim&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;128&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;p0&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;kc&#34;&gt;None&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;n_epochs&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;30&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sum_partials&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;kc&#34;&gt;False&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;                &lt;span class=&#34;n&#34;&gt;k&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eta&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;0.8&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;verbose&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;kc&#34;&gt;True&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sym&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;kc&#34;&gt;True&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Creates a distributed representation of a probability distribution (Algorithm 1 of the &lt;a href=&#34;https://openreview.net/forum?id=9M4NKMZOPu&#34;&gt;paper&lt;/a&gt;). See &lt;a href=&#34;https://lorenzodallamico.github.io/software/edrep/using-edrep/&#34;&gt;Using EDRep&lt;/a&gt; for a walkthrough.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;Parameter&lt;/th&gt;&#xA;          &lt;th&gt;Type&lt;/th&gt;&#xA;          &lt;th&gt;Default&lt;/th&gt;&#xA;          &lt;th&gt;Description&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;Pv&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;list of sparse arrays&lt;/td&gt;&#xA;          &lt;td&gt;&lt;em&gt;required&lt;/em&gt;&lt;/td&gt;&#xA;          &lt;td&gt;The matrix $P$ is the product of the elements of &lt;code&gt;Pv&lt;/code&gt;, from right to left: $P = \cdots P_3P_2P_1$ for &lt;code&gt;Pv = [P1, P2, P3]&lt;/code&gt;. If the resulting $P$ is not row-stochastic, a warning is raised.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;dim&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;128&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Embedding dimension.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;p0&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;array&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;None&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Array of size $n$ specifying the &amp;ldquo;null model&amp;rdquo; probability.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;n_epochs&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;30&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Number of iterations of the optimization.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;sum_partials&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;bool&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;False&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;If &lt;code&gt;True&lt;/code&gt;, $P = (P_1 + P_2P_1 + P_3P_2P_1 + \dots)/\ell$, where $\ell$ is the length of &lt;code&gt;Pv&lt;/code&gt;.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;k&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;1&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Order of the mixture-of-Gaussians approximation.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;eta&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;float&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;0.8&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Largest admissible learning rate.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;verbose&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;bool&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;True&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Print progress updates.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;sym&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;bool&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;True&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;If &lt;code&gt;True&lt;/code&gt;, generate a single embedding $X$ (optimizing ${\rm SoftMax}(XX^T)$). If &lt;code&gt;False&lt;/code&gt;, generate two embeddings $X$ and $Y$ (optimizing ${\rm SoftMax}(XY^T)$), so that $P$ can be rectangular.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;&lt;strong&gt;Returns&lt;/strong&gt; an object with attributes:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>API reference</title>
+      <link>https://lorenzodallamico.github.io/software/gdynadist/api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/software/gdynadist/api/</guid>
+      <description>&lt;p&gt;The package exposes two classes:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kn&#34;&gt;from&lt;/span&gt; &lt;span class=&#34;nn&#34;&gt;GDynaDist&lt;/span&gt; &lt;span class=&#34;kn&#34;&gt;import&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;Graphs4Distance&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;TGraph&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;You normally only interact with &lt;code&gt;Graphs4Distance&lt;/code&gt;, which stores all graphs and computes the embeddings and distances. Each loaded graph is stored as a &lt;code&gt;TGraph&lt;/code&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;graphs4distance&#34;&gt;&lt;code&gt;Graphs4Distance&lt;/code&gt;&lt;/h2&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;Graphs4Distance&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;verbose&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;dim&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;32&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;n_epochs&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;30&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;k&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;eta&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mf&#34;&gt;0.8&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;seed&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;123&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;Parameter&lt;/th&gt;&#xA;          &lt;th&gt;Type&lt;/th&gt;&#xA;          &lt;th&gt;Default&lt;/th&gt;&#xA;          &lt;th&gt;Description&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;verbose&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;2&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Verbosity level: &lt;code&gt;0&lt;/code&gt; prints nothing, &lt;code&gt;1&lt;/code&gt; prints some messages, &lt;code&gt;2&lt;/code&gt; is the most verbose.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;dim&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;32&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Embedding dimension.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;n_epochs&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;30&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Number of training epochs to obtain the embeddings.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;k&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;1&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Order of the Gaussian approximation of &lt;a href=&#34;https://lorenzodallamico.github.io/software/edrep/&#34;&gt;EDRep&lt;/a&gt;.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;eta&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;float&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;0.8&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Learning rate.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;seed&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;int&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;123&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;Seed of the random number generator.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;&lt;strong&gt;Attributes:&lt;/strong&gt; the parameters above, plus &lt;code&gt;graphs&lt;/code&gt;, a dictionary of &lt;code&gt;TGraph&lt;/code&gt; objects indexed by the graph names.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Spectral methods for community detection</title>
+      <link>https://lorenzodallamico.github.io/projects/spectral/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/projects/spectral/</guid>
+      <description>&lt;p&gt;This line of work was the core of my PhD at GIPSA-lab (Université Grenoble Alpes), under the supervision of &lt;a href=&#34;http://polaris.imag.fr/romain.couillet/index.html&#34;&gt;Romain Couillet&lt;/a&gt; and &lt;a href=&#34;http://www.gipsa-lab.fr/~nicolas.tremblay/&#34;&gt;Nicolas Tremblay&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Spectral clustering is one of the most popular approaches to find communities in graphs, but standard methods break down on &lt;strong&gt;sparse&lt;/strong&gt; graphs and on graphs with &lt;strong&gt;heterogeneous degree&lt;/strong&gt; distributions — exactly the regime of most real-world networks. Building on tools from statistical physics, random matrix theory and graph signal processing, we studied the &lt;strong&gt;Bethe-Hessian&lt;/strong&gt; matrix and proposed improved variants that&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Contact matrices, proximity &amp; epidemic modelling</title>
+      <link>https://lorenzodallamico.github.io/projects/contacts/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/projects/contacts/</guid>
+      <description>&lt;p&gt;Contact matrices describe how often individuals of different groups interact, and they are a central ingredient of epidemic models.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;generalized contact matrices&lt;/strong&gt; that stratify contacts beyond age and context, integrating socioeconomic variables into epidemic models (&lt;em&gt;Science Advances&lt;/em&gt;, 2024);&lt;/li&gt;&#xA;&lt;li&gt;how &lt;strong&gt;population response and mobility&lt;/strong&gt; changed across COVID-19 interventions in Chile, and the resilience of the resulting mobility network (&lt;em&gt;PLOS Computational Biology&lt;/em&gt;, 2025);&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;estimating household contact matrices&lt;/strong&gt; from easily collectable metadata (&lt;em&gt;PLOS ONE&lt;/em&gt;, 2024), and their relation with household attributes in urban and rural South Africa (&lt;em&gt;PLOS ONE&lt;/em&gt;, 2026);&lt;/li&gt;&#xA;&lt;li&gt;the association between &lt;strong&gt;close-range contacts and transmission&lt;/strong&gt; of SARS-CoV-2 in households (&lt;em&gt;eLife&lt;/em&gt;, 2023) and of respiratory viruses in schools, compared with shared-room exposure and air quality (&lt;em&gt;Nature Communications&lt;/em&gt;, 2025);&lt;/li&gt;&#xA;&lt;li&gt;contacts beyond infection: the &lt;strong&gt;oral microbiota&lt;/strong&gt; of children in a primary school, and social interactions of &lt;strong&gt;Antarctic winter crews&lt;/strong&gt; at Concordia Station (&lt;em&gt;PNAS&lt;/em&gt;, 2026).&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Network structure &amp; machine learning</title>
+      <link>https://lorenzodallamico.github.io/projects/structure/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/projects/structure/</guid>
+      <description>&lt;p&gt;Real-world networks — and in particular &lt;strong&gt;temporal networks&lt;/strong&gt;, where interactions are time-stamped — are high-dimensional objects that are hard to compare, summarize and model. In this project we use &lt;strong&gt;machine learning&lt;/strong&gt; and statistical modelling to find compact representations that preserve their relevant structure:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;an &lt;strong&gt;embedding-based distance between temporal graphs&lt;/strong&gt;, well defined for graphs of different sizes and time spans (&lt;em&gt;Nature Communications&lt;/em&gt;, 2024), released as the Python package &lt;strong&gt;G-DynaDist&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;efficient distributed representations&lt;/strong&gt; that approximate the softmax normalization in linear time (&lt;em&gt;TMLR&lt;/em&gt;, 2025), released as &lt;strong&gt;EDRep&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;an &lt;strong&gt;epidemic-aware dissimilarity between temporal graphs&lt;/strong&gt; that compares them by how spreading processes unfold on them, designed to be used in machine-learning pipelines (arXiv, 2026);&lt;/li&gt;&#xA;&lt;li&gt;models of &lt;strong&gt;memory in time-respecting paths&lt;/strong&gt; on temporal networks (&lt;em&gt;EPJ Data Science&lt;/em&gt;, 2026);&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;community detection in time-evolving graphs&lt;/strong&gt; with a dynamical Bethe-Hessian (&lt;em&gt;NeurIPS&lt;/em&gt;, 2020).&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>A temporal graph dissimilarity measure capturing epidemic spreading behavior</title>
+      <link>https://lorenzodallamico.github.io/publication/eatgd26/</link>
+      <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/eatgd26/</guid>
+      <description>We introduce EATGD, a differentiable dissimilarity between temporal graphs that compares them according to how epidemics spread on them, calibrated on SIR simulations and validated on SocioPatterns proximity data.</description>
+    </item>
     <item>
       <title>Social interactions in isolated, confined, and extreme environments: A study of Antarctic winter teams using wearable sensors</title>
-      <link>/publication/2026_antartica/</link>
-      <pubDate>Wed, 27 May 2026 00:00:00 +0000</pubDate>
-      <guid>/publication/2026_antartica/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/2026_antartica/</link>
+      <pubDate>Wed, 27 May 2026 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/2026_antartica/</guid>
+      <description>Using wearable proximity sensors and repeated psychological assessments during a 10-mo Antarctic overwintering mission, we provide a detailed account of how social contact, cohesion, conflict, and feelings of loneliness and mistrust change over time.</description>
     </item>
-    
-    <item>
-      <title>Relationship between household attributes and contact patterns in urban and rural South Africa</title>
-      <link>/publication/kausutua26/</link>
-      <pubDate>Mon, 23 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>/publication/kausutua26/</guid>
-      <description></description>
-    </item>
-    
     <item>
       <title>Modeling memory in time-respecting paths on temporal networks</title>
-      <link>/publication/guerrinimemory25/</link>
-      <pubDate>Mon, 24 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>/publication/guerrinimemory25/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/guerrinimemory25/</link>
+      <pubDate>Tue, 12 May 2026 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/guerrinimemory25/</guid>
+      <description>In this article we show that time respecting random walks on empirical proximity networks have memory. we further analyze how memory impact the diffusion speed over the temporal network.</description>
     </item>
-    
+    <item>
+      <title>Relationship between household attributes and contact patterns in urban and rural South Africa</title>
+      <link>https://lorenzodallamico.github.io/publication/kausutua26/</link>
+      <pubDate>Mon, 23 Mar 2026 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/kausutua26/</guid>
+      <description>In this article we investigate the relationship between in-household contact patterns and household attributes in South Africa.</description>
+    </item>
     <item>
       <title>The relative contribution of close-proximity contacts, shared classroom exposure and indoor air quality to respiratory virus transmission in schools</title>
-      <link>/publication/25berna/</link>
-      <pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate>
-      <guid>/publication/25berna/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/25berna/</link>
+      <pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/25berna/</guid>
+      <description>In this article we measure the relative imapct of close-range proximity with respect to co-location in the spreading of respiratory viral infections</description>
     </item>
-    
     <item>
       <title>Learning distributed representations with efficient SoftMax normalization</title>
-      <link>/publication/edrep/</link>
-      <pubDate>Thu, 29 May 2025 00:00:00 +0000</pubDate>
-      <guid>/publication/edrep/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/edrep/</link>
+      <pubDate>Thu, 29 May 2025 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/edrep/</guid>
+      <description>In this article we introduce a fast approximation method for the attention-score normalization constants and use this result to define an efficient algorithm to create distributed representations.</description>
     </item>
-    
     <item>
       <title>Comparing temporal and aggregated network descriptions of fluid transport in the Mediterranean Sea</title>
-      <link>/publication/ocean25/</link>
-      <pubDate>Wed, 26 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>/publication/ocean25/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/ocean25/</link>
+      <pubDate>Wed, 26 Feb 2025 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/ocean25/</guid>
+      <description>We investigate marine currents from a temporal network perspective and show that time needs to be accounted for for accurated modeling.</description>
     </item>
-    
     <item>
       <title>Resilience of mobility network to dynamic population response across COVID-19 interventions: Evidences from Chile</title>
-      <link>/publication/pasquale_mobility/</link>
-      <pubDate>Thu, 20 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>/publication/pasquale_mobility/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/pasquale_mobility/</link>
+      <pubDate>Thu, 20 Feb 2025 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/pasquale_mobility/</guid>
+      <description>We explore the variations of mobility across the Covid-19 waves in Chile and correlate it with several demographic indicators.</description>
     </item>
-    
     <item>
       <title>Association Between Oral Microbiota and Close-Range Proximity in a Primary School</title>
-      <link>/publication/microbiota/</link>
-      <pubDate>Fri, 27 Dec 2024 00:00:00 +0000</pubDate>
-      <guid>/publication/microbiota/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/microbiota/</link>
+      <pubDate>Fri, 27 Dec 2024 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/microbiota/</guid>
+      <description>In this work, we study the association between close-range proximity and oral microbiota in among children attending primary school.</description>
     </item>
-    
     <item>
       <title>An embedding-based distance for temporal graphs</title>
-      <link>/publication/gdynadist/</link>
-      <pubDate>Mon, 18 Nov 2024 00:00:00 +0000</pubDate>
-      <guid>/publication/gdynadist/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/gdynadist/</link>
+      <pubDate>Mon, 18 Nov 2024 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/gdynadist/</guid>
+      <description>In this article we propose a definition of distance between temporal graphs.</description>
     </item>
-    
     <item>
       <title>Generalized contact matrices allow integrating socioeconomic variables into epidemic models</title>
-      <link>/publication/generalizedcm23/</link>
-      <pubDate>Fri, 11 Oct 2024 00:00:00 +0000</pubDate>
-      <guid>/publication/generalizedcm23/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/generalizedcm23/</link>
+      <pubDate>Fri, 11 Oct 2024 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/generalizedcm23/</guid>
+      <description>In this article we explore the impact that higher resolution, generalized contact matrices have on epidemic modeling.</description>
     </item>
-    
-    <item>
-      <title>Political context of the European vaccine debate on Twitter</title>
-      <link>/publication/giordano23/</link>
-      <pubDate>Wed, 06 Sep 2023 00:00:00 +0000</pubDate>
-      <guid>/publication/giordano23/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Association of close-range contact patterns with SARS-CoV-2: a household transmission study</title>
-      <link>/publication/jackie23/</link>
-      <pubDate>Tue, 18 Jul 2023 00:00:00 +0000</pubDate>
-      <guid>/publication/jackie23/</guid>
-      <description></description>
-    </item>
-    
     <item>
       <title>Estimating household contact matrices structure from easily collectable metadata</title>
-      <link>/publication/collectable/</link>
-      <pubDate>Fri, 09 Sep 2022 00:00:00 +0000</pubDate>
-      <guid>/publication/collectable/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/collectable/</link>
+      <pubDate>Fri, 01 Mar 2024 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/collectable/</guid>
+      <description>In this article we show how to reliably estimate contact matrices from easiliy collectable metadata. We exploit high resolution proximity measurements conducted in a rural and an urban village in South Africa.</description>
     </item>
-    
+    <item>
+      <title>Political context of the European vaccine debate on Twitter</title>
+      <link>https://lorenzodallamico.github.io/publication/giordano23/</link>
+      <pubDate>Wed, 06 Sep 2023 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/giordano23/</guid>
+      <description>We examine the relationship between the political interest of social media users and their exposure to vaccine-hesitant content on Twitter, focusing on 17 European countries using a multilingual, longitudinal dataset of tweets spanning the period before COVID, up to the vaccine roll-out.</description>
+    </item>
+    <item>
+      <title>Association of close-range contact patterns with SARS-CoV-2: a household transmission study</title>
+      <link>https://lorenzodallamico.github.io/publication/jackie23/</link>
+      <pubDate>Tue, 18 Jul 2023 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/jackie23/</guid>
+      <description>We studied the association between of close-range contact patterns with SARS-CoV-2 transmission. We deployed proximity sensors for two weeks to measure face-to-face interactions between household members after SARS-CoV-2 was identified in the household, in South Africa, 2020–2021.</description>
+    </item>
     <item>
       <title>Spectral methods for graph clustering</title>
-      <link>/publication/phd/</link>
-      <pubDate>Sun, 10 Oct 2021 00:00:00 +0000</pubDate>
-      <guid>/publication/phd/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/phd/</link>
+      <pubDate>Sun, 10 Oct 2021 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/phd/</guid>
+      <description>This manuscript presents the works conducted during my PhD.</description>
     </item>
-    
     <item>
       <title>Nishimori meets Bethe: a spectral method for node classification in sparse weighted graphs</title>
-      <link>/publication/bhnishimori/</link>
-      <pubDate>Wed, 03 Mar 2021 00:00:00 +0000</pubDate>
-      <guid>/publication/bhnishimori/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/bhnishimori/</link>
+      <pubDate>Wed, 03 Mar 2021 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/bhnishimori/</guid>
+      <description>In this article we show a relation between the Bethe approximation for Ising model on random graphs and the Nishimori temperature with applications to unsupervised correlation clustering.</description>
     </item>
-    
     <item>
       <title>Community detection in sparse time-evolving graphs with a dynamical Bethe-Hessian</title>
-      <link>/publication/dbh20/</link>
-      <pubDate>Wed, 03 Jun 2020 00:00:00 +0000</pubDate>
-      <guid>/publication/dbh20/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/dbh20/</link>
+      <pubDate>Wed, 03 Jun 2020 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/dbh20/</guid>
+      <description>In this article we propose an new spectral algorithm to perform spectral clustering in sparse, dynamical graphs.</description>
     </item>
-    
     <item>
       <title>Optimal Laplacian regularization for sparse spectral community detection</title>
-      <link>/publication/reg20/</link>
-      <pubDate>Fri, 01 May 2020 00:00:00 +0000</pubDate>
-      <guid>/publication/reg20/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/reg20/</link>
+      <pubDate>Fri, 01 May 2020 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/reg20/</guid>
+      <description>In this article we provide a new interpretation on why regularization helps in sparse community detection as well as providing results on the optimal regularization to be adopted.</description>
     </item>
-    
     <item>
       <title>A unified framework for spectral clustering in sparse graphs</title>
-      <link>/publication/unified20/</link>
-      <pubDate>Sun, 01 Mar 2020 00:00:00 +0000</pubDate>
-      <guid>/publication/unified20/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/unified20/</link>
+      <pubDate>Sun, 01 Mar 2020 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/unified20/</guid>
+      <description>In this article we show how the benchmark spectral clustering techniques can all be explained under the same, elegant framework. We further provide a highly performing algorithm for community detection.</description>
     </item>
-    
     <item>
       <title>Revisiting the Bethe-Hessian: Improved Community Detection in Sparse Heterogeneous Graphs</title>
-      <link>/publication/bh19/</link>
-      <pubDate>Tue, 01 Oct 2019 00:00:00 +0000</pubDate>
-      <guid>/publication/bh19/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/bh19/</link>
+      <pubDate>Tue, 01 Oct 2019 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/bh19/</guid>
+      <description>In this article we propose an improved regularization of the Bethe-Hessian matrix to perform spectral clustering in sparse graphs.</description>
     </item>
-    
     <item>
       <title>Community detection in sparse realistic graphs: improving the Bethe-Hessian</title>
-      <link>/publication/bhfirst/</link>
-      <pubDate>Wed, 01 May 2019 00:00:00 +0000</pubDate>
-      <guid>/publication/bhfirst/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/bhfirst/</link>
+      <pubDate>Wed, 01 May 2019 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/bhfirst/</guid>
+      <description>This article proposes the study of the Bethe-Hessian matrix for community reconstruction applied on networks with arbitrary degree distribution.</description>
     </item>
-    
     <item>
       <title>How does latent liquidity get revealed in the limit order book?</title>
-      <link>/publication/latent_liquidity/</link>
-      <pubDate>Thu, 01 Nov 2018 00:00:00 +0000</pubDate>
-      <guid>/publication/latent_liquidity/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/latent_liquidity/</link>
+      <pubDate>Thu, 01 Nov 2018 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/latent_liquidity/</guid>
+      <description>In this article we discuss and compare to real data a theoretical model describing the densities profile of actions in the limit order book</description>
     </item>
-    
     <item>
       <title>A mechanism for the latent liquidity revealing into the limit order book</title>
-      <link>/publication/magistrale/</link>
-      <pubDate>Thu, 12 Jul 2018 00:00:00 +0000</pubDate>
-      <guid>/publication/magistrale/</guid>
-      <description></description>
+      <link>https://lorenzodallamico.github.io/publication/magistrale/</link>
+      <pubDate>Thu, 12 Jul 2018 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/publication/magistrale/</guid>
+      <description>In this manuscript we propose a mean field microscopic model to describe the density of the orders placed in the limit order book.</description>
     </item>
-    
-    <item>
-      <title></title>
-      <link>/codes/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>/codes/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title></title>
-      <link>/talks/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>/talks/</guid>
-      <description></description>
-    </item>
-    
   </channel>
 </rss>

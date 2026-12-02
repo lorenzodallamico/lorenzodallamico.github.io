@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="Clustering randomized graphs and detecting node relabelling with the distance.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/gdynadist/">
+      <img src="/img/logo_gdynadist.svg?v=1794586789" alt="">
+      <span><b>G-DynaDist</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="G-DynaDist documentation">
+      <a href="/software/gdynadist/"><span class="num">·</span>Introduction</a>
+      <a href="/software/gdynadist/quick-start/"><span class="num">1</span>Quick start</a><a href="/software/gdynadist/user-guide/"><span class="num">2</span>User guide</a><a href="/software/gdynadist/experiments/" class="active" aria-current="page"><span class="num">3</span>Experiments</a><a href="/software/gdynadist/api/"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/G-DynaDist" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/GDynaDist/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/gdynadist/"><i class="fa-regular fa-file-lines"></i> Paper · Nat. Commun.</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/gdynadist/">G-DynaDist</a> · Chapter 3</div>
+    <h1>Experiments</h1>
+    
+      <p class="lead">Clustering randomized graphs and detecting node relabelling with the distance.</p>
+    
+    
+    
+      <div class="docs-actions"><a class="btn btn-ghost btn-sm" href="/software/gdynadist/experiments/Experiment.ipynb" download><i class="fa-solid fa-download"></i> Download notebook</a><span class="muted small">Rendered from a Jupyter notebook.</span></div>
+    
+
+    <div class="prose docs-prose"><p>In this page, we showcase a couple of practical use examples inspired by our <a href="https://www.nature.com/articles/s41467-024-54280-4"><strong>article</strong></a>.</p>
+<h2 id="unmatched-distance-between-graph-randomizations">Unmatched distance between graph randomizations</h2>
+<p>In the first example, we load a proximity graph and generate two families of random graphs obtained by randomizing the time index (see the function <code>TimeRdn</code> below) and by randomizing the order in which the snapshots appear (see the function <code>SequenceRdn</code> below). For each randomization, we generate $250$ graphs. We then compute a $500 \times 500$ distance matrix between all graph pairs, and we then use this matrix to cluster the graphs according to their randomization class. For simplicity, we visualize the clusters by deploying the <code>umap</code> algorithm.</p>
+<div class="callout callout-note"><div class="callout-title"><i class="fa-solid fa-circle-info"></i> Note</div>
+<p>The experiment below has a relatively long computation time (~ 12 mins) because we need to generate 500 instances of random temporal graphs, beyond computing the embedding matrices.</p>
+</div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">warnings</span>
+</span></span><span class="line"><span class="cl"><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># load packages</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">copy</span> <span class="kn">import</span> <span class="n">copy</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">umap.umap_</span> <span class="k">as</span> <span class="nn">umap</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">GDynaDist</span> <span class="kn">import</span> <span class="n">Graphs4Distance</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Define the functions to randomize the temporal graphs</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">TimeRdn</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;&#39;&#39;With this function, time is randomized by uniformly resampling it between 0 and T, the number of snapshots&#39;&#39;&#39;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">df_</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">T</span> <span class="o">=</span> <span class="n">df_</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="n">df_</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">df_</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">SequenceRdn</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;&#39;&#39;With this function, we randomize the order in which snapshots appear&#39;&#39;&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">t_orig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">df_</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">t_shuffled</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">t_orig</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">t_shuffled</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Mapper</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">t_orig</span><span class="p">,</span> <span class="n">t_shuffled</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">df_</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">Mapper</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">df_</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># load dataset</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;Data/primaryschool.csv&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># initialize the Data class</span>
+</span></span><span class="line"><span class="cl"><span class="n">Data</span> <span class="o">=</span> <span class="n">Graphs4Distance</span><span class="p">(</span><span class="n">verbose</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">samples</span> <span class="o">=</span> <span class="mi">250</span>
+</span></span><span class="line"><span class="cl"><span class="n">names</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># run the experiment</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">samples</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">samples</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\r</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span> <span class="o">=</span> <span class="n">TimeRdn</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="c1"># create a randomization with the TimeRdn function</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df_</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;time_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">t_agg</span> <span class="o">=</span> <span class="mi">600</span><span class="p">)</span> <span class="c1"># load the dataset</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">.</span><span class="n">GraphDynamicEmbedding</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;time_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="c1"># create the embedding. By running this command the new dataset is immediately removed from memory, to save space</span>
+</span></span><span class="line"><span class="cl">    <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;time_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span> <span class="o">=</span> <span class="n">SequenceRdn</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="c1"># repeat the operation with the SequenceRdn function</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df_</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;sequence_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">t_agg</span> <span class="o">=</span> <span class="mi">600</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Data</span><span class="o">.</span><span class="n">GraphDynamicEmbedding</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;sequence_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;sequence_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># build the distance matrix</span>
+</span></span><span class="line"><span class="cl"><span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">samples</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">samples</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">names</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">samples</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">samples</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">D</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">Data</span><span class="o">.</span><span class="n">GetDistance</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">names</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="c1"># we compute the unmatched distance between graph pairs</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># get the 2D embedding from the distance matrix with umap and plot</span>
+</span></span><span class="line"><span class="cl"><span class="n">Xembedded_umap</span> <span class="o">=</span> <span class="n">umap</span><span class="o">.</span><span class="n">UMAP</span><span class="p">(</span><span class="n">metric</span> <span class="o">=</span> <span class="s1">&#39;precomputed&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">D</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">Xembedded_umap</span><span class="p">[:,</span><span class="mi">0</span><span class="p">][:</span><span class="n">samples</span><span class="p">],</span> <span class="n">Xembedded_umap</span><span class="p">[:,</span><span class="mi">1</span><span class="p">][:</span><span class="n">samples</span><span class="p">],</span> <span class="n">marker</span> <span class="o">=</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;#c1121f&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;Sequence shuffling&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">Xembedded_umap</span><span class="p">[:,</span><span class="mi">0</span><span class="p">][</span><span class="n">samples</span><span class="p">:],</span> <span class="n">Xembedded_umap</span><span class="p">[:,</span><span class="mi">1</span><span class="p">][</span><span class="n">samples</span><span class="p">:],</span> <span class="n">marker</span> <span class="o">=</span> <span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;#669bbc&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;Time shuffling&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">14</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">([])</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">yticks</span><span class="p">([])</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">();</span>
+</span></span></code></pre></div><figure class="nb-fig"><img src="fig-1.png" alt="Output figure 1" loading="lazy"></figure>
+<h2 id="recognizing-a-partial-shuffling-with-the-matched-distance">Recognizing a partial shuffling with the matched distance</h2>
+<p>We now test the matched distance by looking at its sensitivity to partial node relabeling. We always consider the same temporal graph and randomize the labels of a fraction $\alpha$ of its nodes. We then compute the distance between the original and reshuffled graph. The experiment is averaged over $10$ randomizations and, as we show below, the matched distance rapidly grows with $\alpha$, meaning that the matched distance between graph pairs can distinguish two graphs that only differ by the naming of their nodes.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">PartialNodeShuffling</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">alpha</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;&#39;&#39;With this function we partially shuffle the nodes labels of the temporal graph&#39;&#39;&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">all_nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="s1">&#39;j&#39;</span><span class="p">]])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_nodes</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="n">all_nodes_shuffled</span> <span class="o">=</span> <span class="n">copy</span><span class="p">(</span><span class="n">all_nodes</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">to_be_shuffled</span> <span class="o">=</span> <span class="n">all_nodes_shuffled</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">to_be_shuffled</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">all_nodes_shuffled</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">to_be_shuffled</span>
+</span></span><span class="line"><span class="cl">    <span class="n">NodeMapper</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">all_nodes</span><span class="p">,</span> <span class="n">all_nodes_shuffled</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span><span class="o">.</span><span class="n">i</span> <span class="o">=</span> <span class="n">df_</span><span class="o">.</span><span class="n">i</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">NodeMapper</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">df_</span><span class="o">.</span><span class="n">j</span> <span class="o">=</span> <span class="n">df_</span><span class="o">.</span><span class="n">j</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">NodeMapper</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">df_</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># load dataset</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;Data/primaryschool.csv&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># initialize the Data class</span>
+</span></span><span class="line"><span class="cl"><span class="n">Data</span> <span class="o">=</span> <span class="n">Graphs4Distance</span><span class="p">(</span><span class="n">verbose</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s1">&#39;original&#39;</span><span class="p">,</span> <span class="n">t_agg</span> <span class="o">=</span> <span class="mi">600</span><span class="p">)</span> <span class="c1"># load the dataset</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">alphav</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">n_randomization</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_randomization</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;i:</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">n_randomization</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\r</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="n">alphav</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">df_</span> <span class="o">=</span> <span class="n">PartialNodeShuffling</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Data</span><span class="o">.</span><span class="n">LoadDataset</span><span class="p">(</span><span class="n">df_</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;alpha_</span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">t_agg</span> <span class="o">=</span> <span class="mi">600</span><span class="p">)</span> <span class="c1"># load the dataset</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Data</span><span class="o">.</span><span class="n">GraphDynamicEmbedding</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;alpha_</span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="c1"># create the embedding. By running this command the new dataset is immediately removed from memory, to save space</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">alphav</span><span class="p">,</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">Data</span><span class="o">.</span><span class="n">GetDistance</span><span class="p">(</span><span class="s1">&#39;original&#39;</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;alpha_</span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">distance_type</span> <span class="o">=</span> <span class="s1">&#39;matched&#39;</span><span class="p">,</span> <span class="n">node_mapping</span> <span class="o">=</span> <span class="s1">&#39;Same&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_randomization</span><span class="p">)])</span> <span class="k">for</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="n">alphav</span><span class="p">],</span> <span class="n">marker</span> <span class="o">=</span> <span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;dodgerblue&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$\alpha$&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;$d_{\rm m}$&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">yticks</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">();</span>
+</span></span></code></pre></div><figure class="nb-fig"><img src="fig-2.png" alt="Output figure 2" loading="lazy"></figure>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/gdynadist/user-guide/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> User guide</span></a>
+      <a class="next" href="/software/gdynadist/api/"><small>Next</small><span>API reference <i class="fa-solid fa-arrow-right"></i></span></a>
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#unmatched-distance-between-graph-randomizations">Unmatched distance between graph randomizations</a></li>
+    <li><a href="#recognizing-a-partial-shuffling-with-the-matched-distance">Recognizing a partial shuffling with the matched distance</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

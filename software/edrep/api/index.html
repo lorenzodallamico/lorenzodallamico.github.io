@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API reference · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="Signatures, parameters and outputs of the public functions of EDRep.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/edrep/">
+      <img src="/img/logo_edrep.svg?v=1794587049" alt="">
+      <span><b>EDRep</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="EDRep documentation">
+      <a href="/software/edrep/"><span class="num">·</span>Introduction</a>
+      <a href="/software/edrep/using-edrep/"><span class="num">1</span>Using EDRep</a><a href="/software/edrep/node-embeddings/"><span class="num">2</span>Use case: node embeddings</a><a href="/software/edrep/softmax-normalization/"><span class="num">3</span>Estimating the SoftMax normalization</a><a href="/software/edrep/api/" class="active" aria-current="page"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/EDRep" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/EDRep/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/edrep/"><i class="fa-regular fa-file-lines"></i> Paper · TMLR</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/edrep/">EDRep</a> · Chapter 4</div>
+    <h1>API reference</h1>
+    
+      <p class="lead">Signatures, parameters and outputs of the public functions of EDRep.</p>
+    
+    
+    
+
+    <div class="prose docs-prose"><p>The package exposes three functions:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">EDRep</span> <span class="kn">import</span> <span class="n">CreateEmbedding</span><span class="p">,</span> <span class="n">NodeEmbedding</span><span class="p">,</span> <span class="n">computeZest</span>
+</span></span></code></pre></div><h2 id="createembedding"><code>CreateEmbedding</code></h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">CreateEmbedding</span><span class="p">(</span><span class="n">Pv</span><span class="p">,</span> <span class="n">dim</span> <span class="o">=</span> <span class="mi">128</span><span class="p">,</span> <span class="n">p0</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">n_epochs</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">sum_partials</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">eta</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">verbose</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">sym</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</span></span></code></pre></div><p>Creates a distributed representation of a probability distribution (Algorithm 1 of the <a href="https://openreview.net/forum?id=9M4NKMZOPu">paper</a>). See <a href="/software/edrep/using-edrep/">Using EDRep</a> for a walkthrough.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Pv</code></td>
+          <td>list of sparse arrays</td>
+          <td><em>required</em></td>
+          <td>The matrix $P$ is the product of the elements of <code>Pv</code>, from right to left: $P = \cdots P_3P_2P_1$ for <code>Pv = [P1, P2, P3]</code>. If the resulting $P$ is not row-stochastic, a warning is raised.</td>
+      </tr>
+      <tr>
+          <td><code>dim</code></td>
+          <td>int</td>
+          <td><code>128</code></td>
+          <td>Embedding dimension.</td>
+      </tr>
+      <tr>
+          <td><code>p0</code></td>
+          <td>array</td>
+          <td><code>None</code></td>
+          <td>Array of size $n$ specifying the &ldquo;null model&rdquo; probability.</td>
+      </tr>
+      <tr>
+          <td><code>n_epochs</code></td>
+          <td>int</td>
+          <td><code>30</code></td>
+          <td>Number of iterations of the optimization.</td>
+      </tr>
+      <tr>
+          <td><code>sum_partials</code></td>
+          <td>bool</td>
+          <td><code>False</code></td>
+          <td>If <code>True</code>, $P = (P_1 + P_2P_1 + P_3P_2P_1 + \dots)/\ell$, where $\ell$ is the length of <code>Pv</code>.</td>
+      </tr>
+      <tr>
+          <td><code>k</code></td>
+          <td>int</td>
+          <td><code>1</code></td>
+          <td>Order of the mixture-of-Gaussians approximation.</td>
+      </tr>
+      <tr>
+          <td><code>eta</code></td>
+          <td>float</td>
+          <td><code>0.8</code></td>
+          <td>Largest admissible learning rate.</td>
+      </tr>
+      <tr>
+          <td><code>verbose</code></td>
+          <td>bool</td>
+          <td><code>True</code></td>
+          <td>Print progress updates.</td>
+      </tr>
+      <tr>
+          <td><code>sym</code></td>
+          <td>bool</td>
+          <td><code>True</code></td>
+          <td>If <code>True</code>, generate a single embedding $X$ (optimizing ${\rm SoftMax}(XX^T)$). If <code>False</code>, generate two embeddings $X$ and $Y$ (optimizing ${\rm SoftMax}(XY^T)$), so that $P$ can be rectangular.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Returns</strong> an object with attributes:</p>
+<ul>
+<li><code>X</code> (array): the embedding matrix;</li>
+<li><code>Y</code> (array): the second embedding matrix (equal to <code>X</code> when <code>sym = True</code>);</li>
+<li><code>ℓ</code> (array): the label vector used by the mixture approximation.</li>
+</ul>
+<h2 id="nodeembedding"><code>NodeEmbedding</code></h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">NodeEmbedding</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dim</span><span class="p">,</span> <span class="n">n_epochs</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">walk_length</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">verbose</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">              <span class="n">eta</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">sym</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+</span></span></code></pre></div><p>Node embedding of a graph with EDRep, using $P = \frac{1}{L}\sum_{a=1}^{L}(D^{-1}A)^a$, where $L$ is <code>walk_length</code>. See <a href="/software/edrep/node-embeddings/">Use case: node embeddings</a>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>A</code></td>
+          <td><code>scipy.sparse</code> matrix</td>
+          <td><em>required</em></td>
+          <td>Graph adjacency matrix. It can be weighted and non-symmetric, but its entries must be non-negative.</td>
+      </tr>
+      <tr>
+          <td><code>dim</code></td>
+          <td>int</td>
+          <td><em>required</em></td>
+          <td>Embedding dimension.</td>
+      </tr>
+      <tr>
+          <td><code>n_epochs</code></td>
+          <td>int</td>
+          <td><code>30</code></td>
+          <td>Number of training epochs.</td>
+      </tr>
+      <tr>
+          <td><code>walk_length</code></td>
+          <td>int</td>
+          <td><code>5</code></td>
+          <td>Maximal distance reached by the random walker ($L$).</td>
+      </tr>
+      <tr>
+          <td><code>k</code></td>
+          <td>int</td>
+          <td><code>1</code></td>
+          <td>Order of the mixture-of-Gaussians approximation.</td>
+      </tr>
+      <tr>
+          <td><code>verbose</code></td>
+          <td>bool</td>
+          <td><code>True</code></td>
+          <td>Print progress updates.</td>
+      </tr>
+      <tr>
+          <td><code>eta</code></td>
+          <td>float</td>
+          <td><code>0.5</code></td>
+          <td>Learning rate.</td>
+      </tr>
+      <tr>
+          <td><code>sym</code></td>
+          <td>bool</td>
+          <td><code>True</code></td>
+          <td>Use the symmetric version of the algorithm.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Returns</strong> the same object as <code>CreateEmbedding</code>.</p>
+<h2 id="computezest"><code>computeZest</code></h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">computeZest</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">indeces</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span>
+</span></span></code></pre></div><p>Order-$k$ approximation of the SoftMax normalization constants $Z_i = \sum_{j=1}^n e^{x_i^Tx_j}$ for a set of indices. See <a href="/software/edrep/softmax-normalization/">Estimating the SoftMax normalization</a>.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>X</code></td>
+          <td>array</td>
+          <td><em>required</em></td>
+          <td>Embedding matrix, with the vectors $x_i$ in its rows.</td>
+      </tr>
+      <tr>
+          <td><code>indeces</code></td>
+          <td>array</td>
+          <td><em>required</em></td>
+          <td>Indices $i$ for which $Z_i$ is computed. Use <code>np.arange(n)</code> for all of them.</td>
+      </tr>
+      <tr>
+          <td><code>k</code></td>
+          <td>int</td>
+          <td><code>5</code></td>
+          <td>Order of the mixture model: larger is more accurate but slower.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Returns</strong> an object with attributes:</p>
+<ul>
+<li><code>Zest</code> (array): the estimated $Z_i$ for the requested indices;</li>
+<li><code>ℓ</code> (array): label vector;</li>
+<li><code>μ</code> (array of size $d \times k$): mean embedding vector of each class;</li>
+<li><code>Ω</code> (list of $k$ arrays of size $d \times d$): covariance matrix of each class;</li>
+<li><code>π</code> (array of size $k$): size of each class.</li>
+</ul>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/edrep/softmax-normalization/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> Estimating the SoftMax normalization</span></a>
+      
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#createembedding"><code>CreateEmbedding</code></a></li>
+    <li><a href="#nodeembedding"><code>NodeEmbedding</code></a></li>
+    <li><a href="#computezest"><code>computeZest</code></a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

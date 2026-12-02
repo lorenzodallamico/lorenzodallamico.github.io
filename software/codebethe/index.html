@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoDeBetHe · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="Documentation of CoDeBetHe: community detection with the Bethe-Hessian, in Python and Julia.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/codebethe/">
+      <img src="/img/logo_codebethe.svg?v=1794587760" alt="">
+      <span><b>CoDeBetHe</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="CoDeBetHe documentation">
+      <a href="/software/codebethe/" class="active" aria-current="page"><span class="num">·</span>Introduction</a>
+      <a href="/software/codebethe/static-graphs/"><span class="num">1</span>Static graphs</a><a href="/software/codebethe/dynamic-graphs/"><span class="num">2</span>Time-evolving graphs</a><a href="/software/codebethe/api/"><span class="num">3</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/CoDeBetHe.jl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/codebethe/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> Python package</a>
+      <a href="/software/codebethe/?lang=julia#installation"><i><svg class="icon-julia" viewBox="0 0 32 30" aria-hidden="true" width="1em" height="1em"><circle cx="8" cy="22" r="7" fill="#cb3c33"/><circle cx="16" cy="8" r="7" fill="#389826"/><circle cx="24" cy="22" r="7" fill="#9558b2"/></svg>
+</i> Julia package</a>
+      <a href="/publication/unified20/"><i class="fa-regular fa-file-lines"></i> Paper · JMLR</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/codebethe/">CoDeBetHe</a></div>
+    <h1>CoDeBetHe</h1>
+    
+      <p class="lead">Community detection with the Bethe-Hessian in sparse static and time-evolving graphs</p>
+      <div class="docs-meta">
+        <span class="lang lang-julia">Julia</span><span class="lang lang-python">Python</span>
+        <span class="muted small">Lorenzo Dall&#39;Amico, Romain Couillet, Nicolas Tremblay</span>
+      </div>
+    
+    
+      <div class="lang-switch" role="group" aria-label="Code language">
+        <span class="muted small">Code examples in</span>
+        <button type="button" data-set-lang="python"><span class="lang lang-python">Python</span></button><button type="button" data-set-lang="julia"><span class="lang lang-julia">Julia</span></button>
+      </div>
+    
+    
+
+    <div class="prose docs-prose"><p><strong>Co</strong>mmunity <strong>De</strong>tection with the <strong>Bet</strong>he <strong>He</strong>ssian (<code>CoDeBetHe</code>) is an efficient implementation of our spectral algorithms for community detection in <strong>sparse</strong>, <strong>heterogeneous</strong> and <strong>time-evolving</strong> graphs. It is available both as a Julia package (<a href="https://github.com/lorenzodallamico/CoDeBetHe.jl">CoDeBetHe.jl</a>) and as a pure-Python package (<a href="https://pypi.org/project/codebethe/">codebethe</a>, NumPy and SciPy only, no Julia required). The two share the same functions and give the same results.</p>
+<p>The package implements the algorithms of three papers:</p>
+<ul>
+<li><em>Revisiting the Bethe-Hessian: improved community detection in sparse heterogeneous graphs</em> (<a href="/publication/bh19/">NeurIPS 2019</a>);</li>
+<li><em>A unified framework for spectral clustering in sparse graphs</em> (<a href="/publication/unified20/">JMLR 2021</a>): the static algorithm, which also <strong>estimates the number of communities</strong>;</li>
+<li><em>Community detection in sparse time-evolving graphs with a dynamical Bethe-Hessian</em> (<a href="/publication/dbh20/">NeurIPS 2020</a>): the dynamic algorithm.</li>
+</ul>
+<p>It also contains generators of synthetic graphs with communities (the static and dynamic degree-corrected stochastic block models) and a collection of real-world datasets.</p>
+<div class="callout callout-note"><div class="callout-title"><i class="fa-solid fa-circle-info"></i> Note</div>
+<p>Use the <strong>Python | Julia</strong> switch above any code example to choose your language. Your choice is remembered on every page.</p>
+</div>
+<h2 id="installation">Installation</h2>
+<div class="lang-block" data-lang="python"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">pip install codebethe
+</span></span></code></pre></div><p>Requires Python 3.9 or later; the only dependencies are NumPy, SciPy and scikit-learn.</p>
+</div>
+
+<div class="lang-block" data-lang="julia"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="n">pkg</span><span class="o">&gt;</span> <span class="n">add</span> <span class="n">https</span><span class="o">://</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">lorenzodallamico</span><span class="o">/</span><span class="n">CoDeBetHe</span><span class="o">.</span><span class="n">jl</span>
+</span></span></code></pre></div><p>Type <code>]</code> in the Julia REPL to enter the package manager.</p>
+</div>
+
+<h2 id="quick-start">Quick start</h2>
+<div class="lang-block" data-lang="python"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">codebethe</span> <span class="kn">import</span> <span class="n">community_detection</span><span class="p">,</span> <span class="n">dynamic_community_detection</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># static graph: A is a scipy.sparse adjacency matrix</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">community_detection</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>          <span class="c1"># k is estimated if not given</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span><span class="o">.</span><span class="n">ℓ</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">modularity</span>          <span class="c1"># labels (0-based), number of communities, modularity</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># time-evolving graph: AT is a list of T sparse adjacency matrices</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">dynamic_community_detection</span><span class="p">(</span><span class="n">AT</span><span class="p">,</span> <span class="n">η</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span><span class="o">.</span><span class="n">ℓ</span>                                 <span class="c1"># T x n array of labels</span>
+</span></span></code></pre></div></div>
+
+<div class="lang-block" data-lang="julia"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-julia" data-lang="julia"><span class="line"><span class="cl"><span class="k">using</span> <span class="n">CoDeBetHe</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># static graph: A is a SparseMatrixCSC adjacency matrix</span>
+</span></span><span class="line"><span class="cl"><span class="n">cluster</span> <span class="o">=</span> <span class="n">community_detection_optimal_BH</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>   <span class="c"># k is estimated if not given</span>
+</span></span><span class="line"><span class="cl"><span class="n">cluster</span><span class="o">.</span><span class="n">ℓ</span><span class="p">,</span> <span class="n">cluster</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">cluster</span><span class="o">.</span><span class="n">modularity</span>      <span class="c"># labels (1-based), number of communities, modularity</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># time-evolving graph: AT is a vector of T sparse adjacency matrices</span>
+</span></span><span class="line"><span class="cl"><span class="n">cluster</span> <span class="o">=</span> <span class="n">dynamic_community_detection_BH</span><span class="p">(</span><span class="n">AT</span><span class="p">,</span> <span class="n">η</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cluster</span><span class="o">.</span><span class="n">ℓ</span>                                     <span class="c"># T x n matrix: cluster.ℓ[t, :] are the labels at time t</span>
+</span></span></code></pre></div></div>
+
+<h2 id="python-and-julia">Python and Julia</h2>
+<p>The Python package is a faithful port of the Julia one, with a few differences:</p>
+<ul>
+<li>labels are <strong>0-based</strong> in Python (<code>0, …, k-1</code>) and <strong>1-based</strong> in Julia (<code>1, …, k</code>);</li>
+<li>Python adds the shorter aliases <code>community_detection</code> and <code>dynamic_community_detection</code> for <code>community_detection_optimal_BH</code> and <code>dynamic_community_detection_BH</code>;</li>
+<li>Python results are dataclasses (<code>StaticResult</code>, <code>DynamicResult</code>), and the random functions accept a <code>seed</code>.</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<div class="docs-contents">
+  <a class="card docs-chapter" href="/software/codebethe/static-graphs/"><span class="num">1</span><b>Static graphs</b><span class="muted small">Generate graphs from the degree-corrected stochastic block model, load real networks and detect their communities.</span></a><a class="card docs-chapter" href="/software/codebethe/dynamic-graphs/"><span class="num">2</span><b>Time-evolving graphs</b><span class="muted small">Generate graphs from the dynamical degree-corrected stochastic block model and detect communities that evolve in time.</span></a><a class="card docs-chapter" href="/software/codebethe/api/"><span class="num">3</span><b>API reference</b><span class="muted small">All public functions of CoDeBetHe, in Python and Julia.</span></a>
+</div>
+
+<h2 id="citation">Citation</h2>
+<p>If you use <code>CoDeBetHe</code>, please cite the related articles:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bibtex" data-lang="bibtex"><span class="line"><span class="cl"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">dallamico2019revisiting</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">title</span>     <span class="p">=</span> <span class="s">{Revisiting the Bethe-Hessian: improved community detection in sparse heterogeneous graphs}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">author</span>    <span class="p">=</span> <span class="s">{Dall&#39;Amico, Lorenzo and Couillet, Romain and Tremblay, Nicolas}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{Advances in Neural Information Processing Systems}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">pages</span>     <span class="p">=</span> <span class="s">{4039--4049}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">year</span>      <span class="p">=</span> <span class="s">{2019}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nc">@article</span><span class="p">{</span><span class="nl">dallamico2021unified</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">title</span>   <span class="p">=</span> <span class="s">{A unified framework for spectral clustering in sparse graphs}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Dall&#39;Amico, Lorenzo and Couillet, Romain and Tremblay, Nicolas}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Journal of Machine Learning Research}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">volume</span>  <span class="p">=</span> <span class="s">{22}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">number</span>  <span class="p">=</span> <span class="s">{217}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">pages</span>   <span class="p">=</span> <span class="s">{1--56}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2021}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">url</span>     <span class="p">=</span> <span class="s">{http://jmlr.org/papers/v22/20-261.html}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nc">@article</span><span class="p">{</span><span class="nl">dallamico2020community</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">title</span>   <span class="p">=</span> <span class="s">{Community detection in sparse time-evolving graphs with a dynamical Bethe-Hessian}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Dall&#39;Amico, Lorenzo and Couillet, Romain and Tremblay, Nicolas}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Advances in Neural Information Processing Systems}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">volume</span>  <span class="p">=</span> <span class="s">{33}</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2020}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p><code>CoDeBetHe</code> is released under the GNU Affero General Public License v3.</p>
+</div>
+
+
+    <nav class="docs-pager">
+      <span></span>
+      <a class="next" href="/software/codebethe/static-graphs/"><small>Next</small><span>Static graphs <i class="fa-solid fa-arrow-right"></i></span></a>
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#quick-start">Quick start</a></li>
+    <li><a href="#python-and-julia">Python and Julia</a></li>
+    <li><a href="#contents">Contents</a></li>
+    <li><a href="#citation">Citation</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

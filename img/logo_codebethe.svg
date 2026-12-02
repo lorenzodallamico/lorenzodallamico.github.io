@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CoDeBetHe logo: the original pastel network, arranged in three communities (strong edges inside, weak edges between). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100" stroke="#6e6583" stroke-linecap="round">
+  <circle cx="50" cy="50" r="49" fill="#fdf6e3" stroke="none"/>
+  <g><line x1="26" y1="33" x2="22" y2="57" stroke-width="4.2"/><line x1="22" y1="57" x2="39" y2="46" stroke-width="4.2"/><line x1="39" y1="46" x2="26" y2="33" stroke-width="4.2"/><line x1="55" y1="20" x2="75" y2="28" stroke-width="4.2"/><line x1="75" y1="28" x2="62" y2="41" stroke-width="4.2"/><line x1="62" y1="41" x2="55" y2="20" stroke-width="4.2"/><line x1="77" y1="59" x2="56" y2="70" stroke-width="4.2"/><line x1="56" y1="70" x2="74" y2="79" stroke-width="4.2"/><line x1="74" y1="79" x2="77" y2="59" stroke-width="4.2"/><line x1="39" y1="46" x2="62" y2="41" stroke-width="2.4"/><line x1="22" y1="57" x2="56" y2="70" stroke-width="2.4"/><line x1="62" y1="41" x2="77" y2="59" stroke-width="2.4"/></g>
+  <g stroke-width="0.9"><circle cx="26" cy="33" r="8.6" fill="#9bd3d6"/><circle cx="22" cy="57" r="8.6" fill="#5faec4"/><circle cx="39" cy="46" r="8.6" fill="#bde3e6"/><circle cx="55" cy="20" r="8.6" fill="#f3a6a0"/><circle cx="75" cy="28" r="8.6" fill="#e46c6c"/><circle cx="62" cy="41" r="8.6" fill="#f3a6a0"/><circle cx="77" cy="59" r="8.6" fill="#f5d182"/><circle cx="56" cy="70" r="8.6" fill="#f0bf5a"/><circle cx="74" cy="79" r="8.6" fill="#f5d182"/></g>
+</svg>

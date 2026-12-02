@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use case: node embeddings · Lorenzo Dall&#39;Amico</title>
+  <meta name="description" content="Embedding graph nodes with NodeEmbedding and comparing with spectral clustering.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  
+  <link rel="stylesheet" href="/css/main.min.be4690df65fe23620d89928622e956937e6cc39ebf922d8b39db2660dcaa3581.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme')||'light';d.dataset.theme=t;var c=localStorage.getItem('codeLang');if(c)d.dataset.code=c;})();</script>
+</head>
+<body>
+  <header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">Lorenzo Dall'Amico</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      
+      
+        
+        
+        <a href="/publication/">Publications</a>
+      
+        
+        
+        <a href="/projects/">Projects</a>
+      
+        
+        
+        <a href="/software/" class="active">Software &amp; Data</a>
+      
+        
+        
+        <a href="/people/">People</a>
+      
+        
+        
+        <a href="/activities/">Activities</a>
+      
+        
+        
+        <a href="/course/">Teaching</a>
+      
+        
+        
+        <a href="/#contact" onclick="document.body.classList.remove('menu-open')">Contact</a>
+      
+      <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </nav>
+  </div>
+</header>
+
+  <main><div class="wrap docs">
+  <aside class="docs-side">
+    <a class="docs-brand" href="/software/edrep/">
+      <img src="/img/logo_edrep.svg?v=1794587049" alt="">
+      <span><b>EDRep</b><small>Documentation</small></span>
+    </a>
+    <nav class="docs-nav" aria-label="EDRep documentation">
+      <a href="/software/edrep/"><span class="num">·</span>Introduction</a>
+      <a href="/software/edrep/using-edrep/"><span class="num">1</span>Using EDRep</a><a href="/software/edrep/node-embeddings/" class="active" aria-current="page"><span class="num">2</span>Use case: node embeddings</a><a href="/software/edrep/softmax-normalization/"><span class="num">3</span>Estimating the SoftMax normalization</a><a href="/software/edrep/api/"><span class="num">4</span>API reference</a>
+    </nav>
+    <div class="docs-links">
+      <a href="https://github.com/lorenzodallamico/EDRep" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
+      <a href="https://pypi.org/project/EDRep/" target="_blank" rel="noopener"><i class="fa-brands fa-python"></i> PyPI</a>
+      
+      <a href="/publication/edrep/"><i class="fa-regular fa-file-lines"></i> Paper · TMLR</a>
+      <a href="/software/"><i class="fa-solid fa-arrow-left"></i> All software</a>
+    </div>
+  </aside>
+
+  <article class="docs-main">
+    <div class="eyebrow"><a href="/software/edrep/">EDRep</a> · Chapter 2</div>
+    <h1>Use case: node embeddings</h1>
+    
+      <p class="lead">Embedding graph nodes with NodeEmbedding and comparing with spectral clustering.</p>
+    
+    
+    
+      <div class="docs-actions"><a class="btn btn-ghost btn-sm" href="/software/edrep/node-embeddings/node_emb.ipynb" download><i class="fa-solid fa-download"></i> Download notebook</a><a class="btn btn-ghost btn-sm" href="/software/edrep/node-embeddings/dcsbm.py" download><i class="fa-solid fa-file-code"></i> dcsbm.py</a><span class="muted small">Rendered from a Jupyter notebook, which imports the helper script from <code>src/</code>.</span></div>
+    
+
+    <div class="prose docs-prose"><p>The <code>EDRep</code> algorithm has a natural application to graph node embeddings. In fact, the probability matrix $P$ can be interpreted as a row-normalized graph adjacency matrix or as the limiting probability distribution of random walks on the graph. As such, <code>EDRep</code> can be efficiently adopted as an alternative to <code>DeepWalk</code>. Moreover, our framing allows us to easily create embeddings for weighted and directed graphs which are often hard to deal with.</p>
+<p>We hence provide a ready-to-use implementation of our algorithm for node embeddings. Specifically, we let $P = \frac{1}{L}\sum_{a = 1}^L (D^{-1}A)^a$, where $A$ is the graph adjacency matrix, $D$ is the diagonal degree matrix and $L$ is a parameter. In words, $P_{ij}$ is the limiting probability for move from $i$ to $j$ in $L$ steps or fewer.</p>
+<p>The function <code>NodeEmbedding</code> allows us to create graph embeddings following this strategy. We compare the results on a community detection algorithm with the <a href="https://jmlr.org/papers/volume22/20-261/20-261.pdf">optimal Bethe-Hessian spectral clustering algorithm</a>. This algorithm estimates the number of communities even if they are unknown and finds an optimal parametrization of the Bethe-Hessian matrix. The proposed <code>EDRep</code> embedding performs similarly to this optimal spectral clustering algorithm even if it is not capable of estimating the number of communities. From a computational standpoint, <code>EDRep</code> is faster than the SC algorithm, especially when there is a large number of communities (see what happens when changing the <code>n_clusters</code> parameter)</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">time</span> <span class="kn">import</span> <span class="n">time</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">src.dcsbm</span> <span class="kn">import</span> <span class="o">*</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">EDRep</span> <span class="kn">import</span> <span class="n">NodeEmbedding</span>
+</span></span></code></pre></div><h2 id="generate-a-graph-from-the-degree-corrected-stochastic-block-model">Generate a graph from the Degree-corrected stochastic block model</h2>
+<p>We consider a graph with $n = 60~000$ nodes and $k$ communities, with average degree $c = 10$ and $c_{\rm out}$ average edges between different communities. We let the degree distribution follow a negative binomial.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">n_clusters</span> <span class="o">=</span> <span class="mi">6</span>
+</span></span><span class="line"><span class="cl"><span class="n">n</span> <span class="o">=</span> <span class="mi">60000</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># degree distribution</span>
+</span></span><span class="line"><span class="cl"><span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">negative_binomial</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">theta</span> <span class="o">=</span> <span class="n">theta</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># label vector</span>
+</span></span><span class="line"><span class="cl"><span class="n">π</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">)</span><span class="o">/</span><span class="n">n_clusters</span>
+</span></span><span class="line"><span class="cl"><span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="n">j</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">π</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">*</span><span class="n">n</span><span class="p">))]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_clusters</span><span class="p">)])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">c</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl"><span class="n">c_out</span> <span class="o">=</span> <span class="mi">6</span><span class="o">/</span><span class="n">n_clusters</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">C</span> <span class="o">=</span> <span class="n">matrix_C</span><span class="p">(</span><span class="n">c_out</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">π</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># generate the adjacency matrix</span>
+</span></span><span class="line"><span class="cl"><span class="n">A</span><span class="p">,</span> <span class="n">ℓ</span> <span class="o">=</span> <span class="n">adj</span><span class="p">(</span><span class="n">C</span><span class="p">,</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
+</span></span></code></pre></div><p>We now create the embedding. The function <code>NodeEmbedding</code> takes three main inputs (on top of the ones required by the <code>EDRep</code> algorithm)</p>
+<ul>
+<li><code>A</code>: the graph adjacency matrix. It has to be in <code>scipy.sparse</code> format and must be non-negative. It can be weighted and non-symmetric.</li>
+<li><code>dim</code>: the embedding dimension.</li>
+<li><code>walk_length</code>: the (optional) walk length parameter $L$.</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">dim</span> <span class="o">=</span> <span class="mi">32</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl"><span class="c1"># get the EDRep embedding</span>
+</span></span><span class="line"><span class="cl"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="n">NodeEmbedding</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dim</span><span class="p">,</span> <span class="n">walk_length</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;EDRep execution time: </span><span class="si">{</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="si">}</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># get the SC clustering embedding</span>
+</span></span><span class="line"><span class="cl"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">X_SC</span> <span class="o">=</span> <span class="n">community_detection</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">SC execution time: </span><span class="si">{</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><pre class="nb-out">Running the optimization for k = 1
+EDRep execution time: 4.730544805526733
+
+Number of clusters detected : 6
+
+Estimating zeta : 02
+SC execution time: 82.89865016937256</pre>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># Run kmeans on the obtained embeddings and print the performance</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Performance for EDRep: </span><span class="si">{</span><span class="n">computeScore</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Performance for SC: </span><span class="si">{</span><span class="n">computeScore</span><span class="p">(</span><span class="n">X_SC</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><pre class="nb-out">Performance for EDRep: 0.8414014375831496
+Performance for SC: 0.859684613269637</pre>
+</div>
+
+
+    <nav class="docs-pager">
+      <a class="prev" href="/software/edrep/using-edrep/"><small>Previous</small><span><i class="fa-solid fa-arrow-left"></i> Using EDRep</span></a>
+      <a class="next" href="/software/edrep/softmax-normalization/"><small>Next</small><span>Estimating the SoftMax normalization <i class="fa-solid fa-arrow-right"></i></span></a>
+    </nav>
+  </article>
+
+  <aside class="docs-toc">
+    <div class="label">On this page</div><nav id="TableOfContents">
+  <ul>
+    <li><a href="#generate-a-graph-from-the-degree-corrected-stochastic-block-model">Generate a graph from the Degree-corrected stochastic block model</a></li>
+  </ul>
+</nav>
+  </aside>
+</div>
+</main>
+  <footer class="footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 Lorenzo Dall&#39;Amico · ISI Foundation, Via della Rocca 20, 10126 Torino, Italy</div>
+    <div class="social"><a href="mailto:lorenzo.dallamico@isi.it" title="Email" aria-label="Email" target="_blank" rel="noopener"><i class="fa-solid fa-envelope"></i></a><a href="https://scholar.google.it/citations?user=xEhto74AAAAJ&amp;hl=it" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a><a href="https://github.com/lorenzodallamico" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a><a href="https://orcid.org/0000-0002-7493-6421" title="ORCID" aria-label="ORCID" target="_blank" rel="noopener"><i class="fa-brands fa-orcid"></i></a><a href="https://arxiv.org/search/?query=lorenzo&#43;dall%27amico&amp;searchtype=all&amp;source=header" title="arXiv" aria-label="arXiv" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i></a></div>
+  </div>
+</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  
+  <script src="/js/main.min.ec34a2c2bd9040e9c22f9230c25e2843dbb20b734ef5376b731a3e00b69cf492.js"></script>
+  
+</body>
+</html>

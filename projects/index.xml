@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Research projects on Lorenzo Dall&#39;Amico</title>
+    <link>https://lorenzodallamico.github.io/projects/</link>
+    <description>Recent content in Research projects on Lorenzo Dall&#39;Amico</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <managingEditor>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</managingEditor>
+    <webMaster>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</webMaster>
+    <atom:link href="https://lorenzodallamico.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Spectral methods for community detection</title>
+      <link>https://lorenzodallamico.github.io/projects/spectral/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/projects/spectral/</guid>
+      <description>&lt;p&gt;This line of work was the core of my PhD at GIPSA-lab (Université Grenoble Alpes), under the supervision of &lt;a href=&#34;http://polaris.imag.fr/romain.couillet/index.html&#34;&gt;Romain Couillet&lt;/a&gt; and &lt;a href=&#34;http://www.gipsa-lab.fr/~nicolas.tremblay/&#34;&gt;Nicolas Tremblay&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Spectral clustering is one of the most popular approaches to find communities in graphs, but standard methods break down on &lt;strong&gt;sparse&lt;/strong&gt; graphs and on graphs with &lt;strong&gt;heterogeneous degree&lt;/strong&gt; distributions — exactly the regime of most real-world networks. Building on tools from statistical physics, random matrix theory and graph signal processing, we studied the &lt;strong&gt;Bethe-Hessian&lt;/strong&gt; matrix and proposed improved variants that&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Contact matrices, proximity &amp; epidemic modelling</title>
+      <link>https://lorenzodallamico.github.io/projects/contacts/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/projects/contacts/</guid>
+      <description>&lt;p&gt;Contact matrices describe how often individuals of different groups interact, and they are a central ingredient of epidemic models.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;generalized contact matrices&lt;/strong&gt; that stratify contacts beyond age and context, integrating socioeconomic variables into epidemic models (&lt;em&gt;Science Advances&lt;/em&gt;, 2024);&lt;/li&gt;&#xA;&lt;li&gt;how &lt;strong&gt;population response and mobility&lt;/strong&gt; changed across COVID-19 interventions in Chile, and the resilience of the resulting mobility network (&lt;em&gt;PLOS Computational Biology&lt;/em&gt;, 2025);&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;estimating household contact matrices&lt;/strong&gt; from easily collectable metadata (&lt;em&gt;PLOS ONE&lt;/em&gt;, 2024), and their relation with household attributes in urban and rural South Africa (&lt;em&gt;PLOS ONE&lt;/em&gt;, 2026);&lt;/li&gt;&#xA;&lt;li&gt;the association between &lt;strong&gt;close-range contacts and transmission&lt;/strong&gt; of SARS-CoV-2 in households (&lt;em&gt;eLife&lt;/em&gt;, 2023) and of respiratory viruses in schools, compared with shared-room exposure and air quality (&lt;em&gt;Nature Communications&lt;/em&gt;, 2025);&lt;/li&gt;&#xA;&lt;li&gt;contacts beyond infection: the &lt;strong&gt;oral microbiota&lt;/strong&gt; of children in a primary school, and social interactions of &lt;strong&gt;Antarctic winter crews&lt;/strong&gt; at Concordia Station (&lt;em&gt;PNAS&lt;/em&gt;, 2026).&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Network structure &amp; machine learning</title>
+      <link>https://lorenzodallamico.github.io/projects/structure/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>lorenzo.dallamico@isi.it (Lorenzo Dall&#39;Amico)</author>
+      <guid>https://lorenzodallamico.github.io/projects/structure/</guid>
+      <description>&lt;p&gt;Real-world networks — and in particular &lt;strong&gt;temporal networks&lt;/strong&gt;, where interactions are time-stamped — are high-dimensional objects that are hard to compare, summarize and model. In this project we use &lt;strong&gt;machine learning&lt;/strong&gt; and statistical modelling to find compact representations that preserve their relevant structure:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;an &lt;strong&gt;embedding-based distance between temporal graphs&lt;/strong&gt;, well defined for graphs of different sizes and time spans (&lt;em&gt;Nature Communications&lt;/em&gt;, 2024), released as the Python package &lt;strong&gt;G-DynaDist&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;efficient distributed representations&lt;/strong&gt; that approximate the softmax normalization in linear time (&lt;em&gt;TMLR&lt;/em&gt;, 2025), released as &lt;strong&gt;EDRep&lt;/strong&gt;;&lt;/li&gt;&#xA;&lt;li&gt;an &lt;strong&gt;epidemic-aware dissimilarity between temporal graphs&lt;/strong&gt; that compares them by how spreading processes unfold on them, designed to be used in machine-learning pipelines (arXiv, 2026);&lt;/li&gt;&#xA;&lt;li&gt;models of &lt;strong&gt;memory in time-respecting paths&lt;/strong&gt; on temporal networks (&lt;em&gt;EPJ Data Science&lt;/em&gt;, 2026);&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;community detection in time-evolving graphs&lt;/strong&gt; with a dynamical Bethe-Hessian (&lt;em&gt;NeurIPS&lt;/em&gt;, 2020).&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>
